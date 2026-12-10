@@ -1,0 +1,27 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  protoc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install protoc
+        run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
+      - name: Compile every build
+        run: |
+          for build in */; do
+            build="${build%/}"
+            [ -f "$build/type-urls.json" ] || continue
+            echo "::group::$build"
+            protoc -I "$build" --descriptor_set_out=/dev/null $(cd "$build" && find . -name '*.proto' | sed 's|^\./||')
+            python3 -c "import json,sys; d=json.load(open(sys.argv[1])); assert len(d['obfuscatedToReadable']) == len(d['readableToObfuscated'])" "$build/type-urls.json"
+            echo "::endgroup::"
+          done

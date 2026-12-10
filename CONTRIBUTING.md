@@ -38,4 +38,9 @@ A guess is welcome too, marked as one; it stays open until someone confirms it.
 
 ## Conduct
 
-Be kind and precise. Discussions stay about the protocol.
+Everyone follows the [code of conduct](CODE_OF_CONDUCT.md). Leaked private data and security issues are reported
+privately, as [SECURITY.md](SECURITY.md) explains, never in a public issue.
+
+## License
+
+By contributing, you agree that your contribution is published under the [MIT License](LICENSE).

@@ -1,5 +1,8 @@
 # Dofus Protocol
 
+[![check](https://github.com/AerafalDev/Dofus-Protocol/actions/workflows/check.yml/badge.svg)](https://github.com/AerafalDev/Dofus-Protocol/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Protocol Buffers definitions of the Dofus 3 network protocol, one folder per client build, with readable names.
 
 The Dofus 3 client talks to its servers in protobuf, but the client ships obfuscated: its message, field and enum names
@@ -74,7 +77,13 @@ type URLs are the build's own.
 
 ## Contributing
 
-Corrections and names are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Corrections and names are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Everyone taking part follows the
+[code of conduct](CODE_OF_CONDUCT.md); security issues and leaked private data are reported privately, as
+[SECURITY.md](SECURITY.md) explains. Changes are listed in the [changelog](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE).
 
 ## Disclaimer
 
