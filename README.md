@@ -64,13 +64,14 @@ captures or from the official servers.
 
   | Item | Placeholder |
   | --- | --- |
-  | Field | `field_<number>` |
+  | Field | `field_<number>`, or `unknown<number>` for a field the client never reads |
   | Message or enum | `Unnamed_<obfuscated name>` |
   | Enum value | `<ENUM>_VALUE_<number>` |
   | Oneof | `oneof_<index>` |
   | File | `unnamed_<first type>.proto` |
 
-  On 3.8.2.5, 72 types, 393 fields and 547 enum values still carry one.
+  On 3.8.2.5, 16 of 2,049 messages, 56 of 272 enums, 917 of 4,672 fields (195 `field_`, 722 `unknown`) and 547 of
+  1,563 enum values still carry one. Of the fields the client actually reads, 94 % are named.
 
 Placeholders and chosen names may change from one build to the next as the analysis improves; field numbers and
 type URLs are the build's own.
