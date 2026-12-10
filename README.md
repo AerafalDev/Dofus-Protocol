@@ -70,7 +70,7 @@ captures or from the official servers.
   | Oneof | `oneof_<index>` |
   | File | `unnamed_<first type>.proto` |
 
-  On 3.8.2.5, 16 of 2,049 messages, 56 of 272 enums, 917 of 4,672 fields (195 `field_`, 722 `unknown`) and 547 of
+  On 3.8.2.5, 16 of 2,049 messages, 56 of 272 enums, 918 of 4,672 fields (195 `field_`, 721 `unknown`, 2 `unnamed_`) and 547 of
   1,563 enum values still carry one. Of the fields the client actually reads, 94 % are named.
 
 Placeholders and chosen names may change from one build to the next as the analysis improves; field numbers and
