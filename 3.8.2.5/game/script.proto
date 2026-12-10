@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.script;
+
+message CinematicEvent {
+  repeated int32 unknown1 = 1;
+  int32 cinematic_id = 2;
+}

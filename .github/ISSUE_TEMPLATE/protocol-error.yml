@@ -1,0 +1,18 @@
+name: Protocol error
+description: A wrong type, a missing field, a message that does not decode, a type URL missing.
+labels: [bug]
+body:
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      placeholder: 3.8.2.5
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: The item, what you expected and what you got. Never paste tickets, tokens or account data.
+    validations:
+      required: true

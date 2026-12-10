@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.debt;
+
+message DebtsUpdateEvent {
+  message Debt {
+    int64 field_1 = 1;
+    int64 field_2 = 2;
+    string field_3 = 3;
+  }
+  repeated .com.ankama.dofus.server.game.protocol.debt.DebtsUpdateEvent.Debt debts = 1;
+}
+
+message DebtsRepaidEvent {
+  enum Unnamed_kog {
+    UNNAMED_KOG_VALUE_0 = 0;
+    UNNAMED_KOG_VALUE_1 = 1;
+    UNNAMED_KOG_VALUE_2 = 2;
+  }
+  repeated int64 field_2 = 2;
+  .com.ankama.dofus.server.game.protocol.debt.DebtsRepaidEvent.Unnamed_kog unknown3 = 3;
+  .com.ankama.dofus.server.game.protocol.debt.DebtsRepaidEvent.Unnamed_kog unknown4 = 4;
+}

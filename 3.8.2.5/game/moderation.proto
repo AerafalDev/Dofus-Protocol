@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.moderation;
+
+message PopupWarningClosedEvent {
+}
+
+message PopupWarningEvent {
+  enum Unnamed_iqg {
+    UNNAMED_IQG_VALUE_0 = 0;
+    UNNAMED_IQG_VALUE_1 = 1;
+    UNNAMED_IQG_VALUE_2 = 2;
+    UNNAMED_IQG_VALUE_3 = 3;
+    UNNAMED_IQG_VALUE_4 = 4;
+  }
+  .com.ankama.dofus.server.game.protocol.moderation.PopupWarningEvent.Unnamed_iqg unknown1 = 1;
+  string author = 2;
+  int32 lock_duration = 3;
+  int64 unknown4 = 4;
+  string content = 5;
+}
+
+message PopupWarningCloseRequest {
+}

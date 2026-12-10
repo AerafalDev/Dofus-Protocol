@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.unnamed_iqk;
+
+message Unnamed_iqn {
+  enum Unnamed_iql {
+    UNNAMED_IQL_VALUE_0 = 0;
+    UNNAMED_IQL_VALUE_1 = 1;
+    UNNAMED_IQL_VALUE_2 = 2;
+    UNNAMED_IQL_VALUE_3 = 3;
+  }
+  int32 field_1 = 1;
+  int32 field_2 = 2;
+  .com.ankama.dofus.server.game.protocol.unnamed_iqk.Unnamed_iqn.Unnamed_iql field_3 = 3;
+}

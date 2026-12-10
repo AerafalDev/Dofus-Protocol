@@ -1,0 +1,39 @@
+syntax = "proto3";
+
+package com.ankama.dofus.server.game.protocol.notification;
+
+message RemoveNotificationEvent {
+  repeated int32 unknown1 = 1;
+  repeated int32 notification_ids = 2;
+}
+
+message NotificationUpdateFlagRequest {
+  enum Unnamed_ipy {
+    UNNAMED_IPY_VALUE_0 = 0;
+    UNNAMED_IPY_VALUE_1 = 1;
+    UNNAMED_IPY_VALUE_2 = 2;
+    UNNAMED_IPY_VALUE_3 = 3;
+    UNNAMED_IPY_VALUE_4 = 4;
+    UNNAMED_IPY_VALUE_5 = 5;
+    UNNAMED_IPY_VALUE_6 = 6;
+    UNNAMED_IPY_VALUE_7 = 7;
+  }
+  int32 index = 1;
+  .com.ankama.dofus.server.game.protocol.notification.NotificationUpdateFlagRequest.Unnamed_ipy unknown2 = 2;
+}
+
+message NotificationResetRequest {
+  repeated string unknown1 = 1;
+}
+
+message NotificationsEvent {
+  repeated int32 unknown1 = 1;
+  repeated int32 flags = 2;
+}
+
+message NotificationEvent {
+  repeated string unknown1 = 1;
+  int32 id = 2;
+  repeated string parameters = 3;
+  bool force = 4;
+}

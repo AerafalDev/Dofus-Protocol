@@ -1,0 +1,32 @@
+name: Name proposal
+description: Propose a name for a placeholder, or correct a name.
+labels: [name]
+body:
+  - type: input
+    id: build
+    attributes:
+      label: Build
+      placeholder: 3.8.2.5
+    validations:
+      required: true
+  - type: input
+    id: item
+    attributes:
+      label: Item
+      description: Full name of the message, field, enum, value or oneof.
+      placeholder: GameMessage.field_7
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Proposed name
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: What the value is in the game, and how you know. Say so if it is a guess.
+    validations:
+      required: true
