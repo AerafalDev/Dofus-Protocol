@@ -14,6 +14,7 @@ type URLs the client sends.
 
 | Build | Files | Messages | Nested types | Enums | Fields | Enum values |
 | --- | --- | --- | --- | --- | --- | --- |
+| [3.8.4.8](3.8.4.8) | 102 | 1,637 | 412 | 272 | 4,669 | 1,563 |
 | [3.8.2.5](3.8.2.5) | 102 | 1,637 | 412 | 272 | 4,672 | 1,563 |
 
 ## Layout
@@ -28,7 +29,7 @@ type URLs the client sends.
 Imports are relative to the build's folder:
 
 ```sh
-protoc -I 3.8.2.5 --csharp_out=out 3.8.2.5/connection/*.proto 3.8.2.5/game/*.proto
+protoc -I 3.8.4.8 --csharp_out=out 3.8.4.8/connection/*.proto 3.8.4.8/game/*.proto
 ```
 
 ## Type URLs
@@ -38,10 +39,10 @@ not from its full protobuf name: `type.ankama.com/hfn`, for instance. `type-urls
 
 ```json
 {
-  "build": "3.8.2.5",
+  "build": "3.8.4.8",
   "typeUrlPrefix": "type.ankama.com/",
   "obfuscatedToReadable": {
-    "type.ankama.com/hfn": "type.ankama.com/com.ankama.dofus.server.game.protocol.unnamed_game_message.GameMessage"
+    "type.ankama.com/hfn": "type.ankama.com/com.ankama.dofus.server.game.protocol.GameMessage"
   },
   "readableToObfuscated": { "...": "..." }
 }
@@ -67,11 +68,18 @@ captures or from the official servers.
   | Field | `field_<number>`, or `unknown<number>` for a field the client never reads |
   | Message or enum | `Unnamed_<obfuscated name>` |
   | Enum value | `<ENUM>_VALUE_<number>` |
-  | Oneof | `oneof_<index>` |
+  | Oneof | `oneof_<index>` (none on 3.8.4.8) |
   | File | `unnamed_<first type>.proto` |
 
-  On 3.8.2.5, 16 of 2,049 messages, 56 of 272 enums, 918 of 4,672 fields (195 `field_`, 721 `unknown`, 2 `unnamed_`) and
-  547 of 1,563 enum values still carry one. Of the fields the client actually reads, 94 % are named.
+  | Build | Messages | Enums | Fields | Enum values | Files |
+  | --- | --- | --- | --- | --- | --- |
+  | 3.8.4.8 | 8 of 2,049 | 55 of 272 | 863 of 4,669 (169 `field_`, 694 `unknown`) | 547 of 1,563 | none |
+  | 3.8.2.5 | 16 of 2,049 | 56 of 272 | 918 of 4,672 (195 `field_`, 721 `unknown`) | 547 of 1,563 | 2 |
+
+  Of the fields the 3.8.4.8 client actually reads, 95 % are named.
+
+- A oneof's name never travels on the wire and the client rarely keeps it. Where no name is known, it follows the
+  usual convention: `result` for a oneof holding a `Success` message, else `content`.
 
 Placeholders and chosen names may change from one build to the next as the analysis improves; field numbers and
 type URLs are the build's own.
