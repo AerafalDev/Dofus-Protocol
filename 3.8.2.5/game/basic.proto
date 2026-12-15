@@ -6,7 +6,7 @@ import "game/common.proto";
 
 message WhoIsEvent {
   int32 server_id = 1;
-  bool field_2 = 2;
+  bool verbose = 2;
   int64 unknown3 = 3;
   .com.ankama.dofus.server.game.protocol.common.CharacterState state = 4;
   .com.ankama.dofus.server.game.protocol.common.Hierarchy position = 5;
@@ -14,7 +14,7 @@ message WhoIsEvent {
   int64 player_id = 7;
   string player_name = 8;
   string unknown9 = 9;
-  bool unknown10 = 10;
+  bool self = 10;
   .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 11;
   int32 area_id = 12;
   int32 origin_server_id = 13;
@@ -88,7 +88,7 @@ message TextInformationEvent {
   }
   int32 unknown2 = 2;
   repeated string parameters = 3;
-  int32 unknown4 = 4;
+  int32 message_id = 4;
   .com.ankama.dofus.server.game.protocol.basic.TextInformationEvent.TextInformationType message_type = 5;
 }
 

@@ -16,7 +16,7 @@ message CharacterFillSlotColorsResponse {
   }
   message Error {
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.cosmetic.CharacterFillSlotColorsResponse.Success success = 1;
     .com.ankama.dofus.server.game.protocol.cosmetic.CharacterFillSlotColorsResponse.Error error = 2;
   }

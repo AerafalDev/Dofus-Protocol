@@ -91,7 +91,7 @@ message ExchangeBidHouseItemRemovedEvent {
   int32 sell_id = 2;
 }
 
-message Unnamed_kep {
+message ExchangeObjectMoveAndSetReadyResponse {
   bool field_1 = 1;
 }
 
@@ -313,11 +313,11 @@ message ExchangeCraftResultEvent {
     .com.ankama.dofus.server.game.protocol.exchange.ExchangeCraftResultEvent.ExchangeCraftResultWithObjectDescription.MagicPoolStatus magic_pool_status_value = 2;
     float fm_power = 4;
   }
+  .com.ankama.dofus.server.game.protocol.exchange.ExchangeCraftResultEvent.CraftResult result = 3;
   oneof complement {
     int32 object_gid = 1;
     .com.ankama.dofus.server.game.protocol.exchange.ExchangeCraftResultEvent.ExchangeCraftResultWithObjectDescription object = 2;
   }
-  .com.ankama.dofus.server.game.protocol.exchange.ExchangeCraftResultEvent.CraftResult result = 3;
 }
 
 message ExchangeMultiCraftSetCrafterCanUseHisResourcesRequest {
@@ -528,7 +528,7 @@ message ExchangeBidHousePriceRequest {
   int32 object_gid = 1;
 }
 
-message Unnamed_kiq {
+message ExchangeRecycleTradeStartedEvent {
   bool field_1 = 1;
 }
 
@@ -557,9 +557,9 @@ message ExchangeStartedWithMultiTabStorageEvent {
   .com.ankama.dofus.server.game.protocol.common.ExchangeType unknown6 = 6;
 }
 
-message Unnamed_kiz {
-  int32 field_1 = 1;
-  bool field_2 = 2;
+message ExchangeBidHouseListRequest {
+  int32 object_gid = 1;
+  bool follow = 2;
 }
 
 message ExchangeTaxCollectorEquipmentStartedEvent {

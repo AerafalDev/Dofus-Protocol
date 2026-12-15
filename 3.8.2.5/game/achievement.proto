@@ -54,7 +54,7 @@ message AchievementsAlmostFinishedDetailedRequest {
 message Achievement {
   message AchievementObjective {
     int64 progress = 1;
-    int64 unknown2 = 2;
+    int64 max_value = 2;
     int32 objective_id = 3;
     int64 unknown4 = 4;
   }

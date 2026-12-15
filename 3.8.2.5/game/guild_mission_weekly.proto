@@ -10,7 +10,7 @@ message GuildWeeklyResponse {
   }
   message Error {
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildWeeklyResponse.Success success = 1;
     .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildWeeklyResponse.EmptyPool empty_pool = 2;
     .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildWeeklyResponse.Error error = 3;
@@ -27,7 +27,7 @@ message GuildUpdateNextWeeklyResponse {
   }
   message Error {
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildUpdateNextWeeklyResponse.Error error = 1;
     .com.ankama.dofus.server.game.protocol.guild.mission.weekly.GuildUpdateNextWeeklyResponse.Success success = 3;
   }

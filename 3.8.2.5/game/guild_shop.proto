@@ -24,7 +24,7 @@ message GuildShopOpenResponse {
     int32 last_active_account_count = 1;
     map<int32, .com.ankama.dofus.server.game.protocol.guild.hall.GuildBoost> guild_boosts = 2;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.guild.hall.GuildShopOpenResponse.Success success = 1;
     .com.ankama.dofus.server.game.protocol.guild.hall.GuildShopOpenResponse.Error error = 3;
   }
@@ -44,13 +44,13 @@ message BuyGuildBoostResponse {
   }
   message Success {
   }
-  oneof oneof_0 {
+  int32 boost_id = 4;
+  oneof result {
     .com.ankama.dofus.server.game.protocol.guild.hall.BuyGuildBoostResponse.UnexpectedError unexpected_error = 1;
     .com.ankama.dofus.server.game.protocol.guild.hall.BuyGuildBoostResponse.Success success = 2;
     .com.ankama.dofus.server.game.protocol.guild.hall.BuyGuildBoostResponse.MissingRight missing_right = 3;
     .com.ankama.dofus.server.game.protocol.guild.hall.BuyGuildBoostResponse.TimeRemaining time_remaining = 5;
   }
-  int32 boost_id = 4;
 }
 
 message GuildBoost {
@@ -80,7 +80,7 @@ message BoostState {
     .com.ankama.dofus.server.game.protocol.guild.hall.BoostState.Purchased.Status activation_state = 1;
     string expiration_date = 2;
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.guild.hall.BoostState.Purchased purchased = 1;
     .com.ankama.dofus.server.game.protocol.guild.hall.BoostState.Available available = 2;
   }

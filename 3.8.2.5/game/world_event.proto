@@ -15,15 +15,15 @@ message WorldEventLadderRequest {
 }
 
 message WorldEventLadderEntry {
-  oneof oneof_0 {
-    .com.ankama.dofus.server.game.protocol.world.event.WorldEventGuildInfo world_event_guild_info = 1;
+  int32 rank = 4;
+  int32 score = 6;
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventTeamGuild world_event_team_guild = 1;
     .com.ankama.dofus.server.game.protocol.world.event.WorldEventTeamAlliance world_event_team_alliance = 2;
-    .com.ankama.dofus.server.game.protocol.world.event.Unnamed_hhf unnamed_hhf = 3;
+    .com.ankama.dofus.server.game.protocol.world.event.WorldEventTeamEmpty world_event_team_empty = 3;
     .com.ankama.dofus.server.game.protocol.world.event.WorldEventTeamAlteration world_event_team_alteration = 5;
     .com.ankama.dofus.server.game.protocol.world.event.WorldEventTeamPlayer world_event_team_player = 8;
   }
-  int32 rank = 4;
-  int32 score = 6;
 }
 
 message WorldEventLadderSearchEvent {
@@ -53,7 +53,7 @@ message WorldEventRewardObject {
   message Titles {
     repeated int32 title_ids = 1;
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.world.event.WorldEventRewardObject.Titles titles = 1;
     int32 field_2 = 2;
     int64 field_3 = 3;
@@ -67,8 +67,8 @@ message WorldEventRewardObject {
 }
 
 message WorldEventEndEvent {
-  int32 unknown1 = 1;
-  string unknown2 = 2;
+  int32 model_id = 1;
+  string uuid = 2;
 }
 
 message WorldEventLadderDetailsEvent {
@@ -80,7 +80,7 @@ message WorldEventLadderDetailsEvent {
   }
   message Error {
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.world.event.WorldEventLadderDetailsEvent.Success success = 1;
     .com.ankama.dofus.server.game.protocol.world.event.WorldEventLadderDetailsEvent.Error error = 2;
   }
@@ -111,7 +111,7 @@ message WorldEventInfo {
   string end_date = 3;
 }
 
-message WorldEventGuildInfo {
+message WorldEventTeamGuild {
   .com.ankama.dofus.server.game.protocol.common.SocialEmblem social_emblem = 1;
   string name = 2;
   int32 level = 3;
@@ -150,7 +150,7 @@ message WorldEventRewardsClaimRequest {
   map<bool, int64> unknown2 = 2;
 }
 
-message Unnamed_hhf {
+message WorldEventTeamEmpty {
 }
 
 message WorldEventLadderResponse {

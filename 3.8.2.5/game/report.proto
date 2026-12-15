@@ -38,7 +38,7 @@ message ReportRequest {
     string description = 1;
     int64 player_id = 2;
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.report.ReportRequest.LobbyReport lobby_report = 1;
     .com.ankama.dofus.server.game.protocol.report.ReportRequest.PlayerReport player_report = 2;
     .com.ankama.dofus.server.game.protocol.report.ReportRequest.CardReport card_report = 4;

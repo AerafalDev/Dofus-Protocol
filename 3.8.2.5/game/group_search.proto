@@ -45,7 +45,7 @@ message FreeBlacklistedPlayerResponse {
     bool unknown2 = 2;
     string unknown3 = 3;
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.group.search.FreeBlacklistedPlayerResponse.Error error = 1;
     .com.ankama.dofus.server.game.protocol.group.search.FreeBlacklistedPlayerResponse.FreePlayersResult free_players_result = 3;
   }
@@ -271,7 +271,7 @@ message LobbyListResponse {
     repeated .com.ankama.dofus.server.game.protocol.group.search.SubscribedLobby subscribed_lobbies = 1;
     repeated .com.ankama.dofus.server.game.protocol.group.search.Lobby lobbies = 2;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.group.search.LobbyListResponse.Error error = 2;
     .com.ankama.dofus.server.game.protocol.group.search.LobbyListResponse.Success success = 4;
   }
@@ -309,7 +309,7 @@ message LobbyFilteredCardResponse {
   }
   message Failed {
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.group.search.LobbyFilteredCardResponse.Success success = 1;
     .com.ankama.dofus.server.game.protocol.group.search.LobbyFilteredCardResponse.Failed failed = 2;
   }

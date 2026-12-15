@@ -12,7 +12,7 @@ message DraconianParameter {
   }
   message Power {
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.craft.DraconianParameter.Power power = 1;
     .com.ankama.dofus.server.game.protocol.craft.DraconianParameter.OffensiveElement offensive_element = 2;
     .com.ankama.dofus.server.game.protocol.craft.DraconianParameter.DefensiveElement defensive_element = 3;
@@ -36,7 +36,7 @@ message MultiCraftConfirmationRequest {
 }
 
 message AddParameterRequest {
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.craft.DraconianParameter draconian_parameter = 1;
   }
 }

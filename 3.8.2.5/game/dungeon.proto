@@ -57,7 +57,7 @@ message DungeonMatchmakingInvitationResultEvent {
     bool unknown1 = 1;
     bool field_2 = 2;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingInvitationResultEvent.Success success = 1;
     .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingInvitationResultEvent.Fail fail = 2;
   }
@@ -80,7 +80,7 @@ message DungeonMatchmakingJoinedEvent {
   message Completing {
     int32 unknown2 = 2;
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingJoinedEvent.Targeted targeted = 2;
     .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingJoinedEvent.Completing completing = 4;
     .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingJoinedEvent.Random random = 5;
@@ -106,7 +106,7 @@ message DungeonJoinMatchmakingRequest {
   }
   message Completing {
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingRequest.Random random = 2;
     .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingRequest.Completing completing = 3;
     .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingRequest.Targeted targeted = 4;
@@ -156,7 +156,7 @@ message DungeonJoinMatchmakingResponse {
   message Banned {
     int64 duration = 2;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingResponse.Failed failed = 1;
     .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingResponse.Banned banned = 3;
     .com.ankama.dofus.server.game.protocol.dungeon.DungeonJoinMatchmakingResponse.Success success = 4;
@@ -172,7 +172,7 @@ message DungeonMatchmakingInformationResponse {
     message Lost {
       string field_1 = 1;
     }
-    oneof oneof_0 {
+    oneof content {
       .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingInformationResponse.Reward.Lost lost = 1;
       .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingInformationResponse.Reward.Won won = 3;
     }

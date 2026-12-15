@@ -60,7 +60,7 @@ message OutfitUpdateRequest {
 }
 
 message OutfitSaveRequest {
-  .com.ankama.dofus.server.game.protocol.cosmetic.OutfitKind field_2 = 2;
+  .com.ankama.dofus.server.game.protocol.cosmetic.OutfitKind outfit_kind = 2;
   string name = 3;
   int32 field_4 = 4;
 }
@@ -97,7 +97,7 @@ message CosmeticInventoryPopObjectsResponse {
   message Removed {
     repeated int32 unknown1 = 1;
   }
-  .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticKind result = 1;
+  .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticKind cosmetic_kind = 1;
   map<int32, .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticInventoryPopObjectsResponse.Removed> removed = 2;
 }
 
@@ -117,7 +117,7 @@ message OutfitEquipRequest {
 }
 
 message OutfitOpenDraftRequest {
-  .com.ankama.dofus.server.game.protocol.cosmetic.OutfitKind field_1 = 1;
+  .com.ankama.dofus.server.game.protocol.cosmetic.OutfitKind outfit_kind = 1;
 }
 
 message OutfitsLoadedEvent {
@@ -126,7 +126,7 @@ message OutfitsLoadedEvent {
 }
 
 message CosmeticInventoryPopObjectsRequest {
-  .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticKind result = 1;
+  .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticKind cosmetic_kind = 1;
   repeated int32 ids = 2;
 }
 
@@ -182,7 +182,7 @@ message OutfitUseRideColorsRequest {
   bool enable = 1;
 }
 
-message CosmeticInventoryAddObjectResponse {
+message CosmeticInventoryAddObjectsRequest {
   repeated int32 object_uids = 1;
   .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticKind unknown2 = 2;
   .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticKind unknown3 = 3;
@@ -274,7 +274,7 @@ message OutfitEquipTitleRequest {
 
 message CosmeticInventoryAddedEvent {
   .com.ankama.dofus.server.game.protocol.common.ObjectItem object = 1;
-  .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticKind result = 2;
+  .com.ankama.dofus.server.game.protocol.cosmetic.CosmeticKind cosmetic_kind = 2;
   repeated int32 unknown3 = 3;
   repeated int32 unknown4 = 4;
 }

@@ -6,16 +6,20 @@
 Protocol Buffers definitions of the Dofus 3 network protocol, one folder per client build, with readable names.
 
 The Dofus 3 client talks to its servers in protobuf, but the client ships obfuscated: its message, field and enum names
-are scrambled, and field numbers change with each build. This repository gives the protocol of each build as plain
-`.proto` files you can compile with `protoc` for any language, plus the table that decodes the `google.protobuf.Any`
-type URLs the client sends.
+are scrambled, and the names, sometimes the field numbers too, change with each build. This repository gives the
+protocol of each build as plain `.proto` files you can compile with `protoc` for any language, plus the table that
+decodes the `google.protobuf.Any` type URLs the client sends.
 
 ## Builds
 
 | Build | Files | Messages | Nested types | Enums | Fields | Enum values |
 | --- | --- | --- | --- | --- | --- | --- |
+| [3.8.4.9](3.8.4.9) | 102 | 1,637 | 412 | 272 | 4,670 | 1,563 |
 | [3.8.4.8](3.8.4.8) | 102 | 1,637 | 412 | 272 | 4,669 | 1,563 |
 | [3.8.2.5](3.8.2.5) | 102 | 1,637 | 412 | 272 | 4,672 | 1,563 |
+
+These three builds are the same protocol, with the same numbers. 3.8.4.9 only gives the messages other obfuscated names,
+of four letters, so its `type-urls.json` is its own.
 
 ## Layout
 
@@ -29,20 +33,20 @@ type URLs the client sends.
 Imports are relative to the build's folder:
 
 ```sh
-protoc -I 3.8.4.8 --csharp_out=out 3.8.4.8/connection/*.proto 3.8.4.8/game/*.proto
+protoc -I 3.8.4.9 --csharp_out=out 3.8.4.9/connection/*.proto 3.8.4.9/game/*.proto
 ```
 
 ## Type URLs
 
 Messages travel wrapped in `Any`. The client builds the type URL from the obfuscated short name of the message type,
-not from its full protobuf name: `type.ankama.com/hfn`, for instance. `type-urls.json` maps both ways:
+not from its full protobuf name: `type.ankama.com/bogp`, for instance. `type-urls.json` maps both ways:
 
 ```json
 {
-  "build": "3.8.4.8",
+  "build": "3.8.4.9",
   "typeUrlPrefix": "type.ankama.com/",
   "obfuscatedToReadable": {
-    "type.ankama.com/hfn": "type.ankama.com/com.ankama.dofus.server.game.protocol.GameMessage"
+    "type.ankama.com/bogp": "type.ankama.com/com.ankama.dofus.server.game.protocol.GameMessage"
   },
   "readableToObfuscated": { "...": "..." }
 }
@@ -68,13 +72,14 @@ captures or from the official servers.
   | Field | `field_<number>`, or `unknown<number>` for a field the client never reads |
   | Message or enum | `Unnamed_<obfuscated name>` |
   | Enum value | `<ENUM>_VALUE_<number>` |
-  | Oneof | `oneof_<index>` (none on 3.8.4.8) |
+  | Oneof | `oneof_<index>` (none in the builds here) |
   | File | `unnamed_<first type>.proto` |
 
   | Build | Messages | Enums | Fields | Enum values | Files |
   | --- | --- | --- | --- | --- | --- |
-  | 3.8.4.8 | 8 of 2,049 | 55 of 272 | 863 of 4,669 (169 `field_`, 694 `unknown`) | 547 of 1,563 | none |
-  | 3.8.2.5 | 16 of 2,049 | 56 of 272 | 918 of 4,672 (195 `field_`, 721 `unknown`) | 547 of 1,563 | 2 |
+  | 3.8.4.9 | 8 of 2,049 | 55 of 272 | 862 of 4,670 (168 `field_`, 694 `unknown`) | 547 of 1,563 | none |
+  | 3.8.4.8 | 8 of 2,049 | 55 of 272 | 861 of 4,669 (167 `field_`, 694 `unknown`) | 547 of 1,563 | none |
+  | 3.8.2.5 | 8 of 2,049 | 55 of 272 | 866 of 4,672 (169 `field_`, 697 `unknown`) | 547 of 1,563 | none |
 
   Of the fields the 3.8.4.8 client actually reads, 95 % are named.
 

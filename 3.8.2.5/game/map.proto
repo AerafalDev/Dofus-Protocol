@@ -1,8 +1,8 @@
 syntax = "proto3";
 
-package com.ankama.dofus.server.game.protocol.unnamed_iqk;
+package com.ankama.dofus.server.game.protocol.map;
 
-message Unnamed_iqn {
+message PlayAnimationOnMapEvent {
   enum Unnamed_iql {
     UNNAMED_IQL_VALUE_0 = 0;
     UNNAMED_IQL_VALUE_1 = 1;
@@ -11,5 +11,5 @@ message Unnamed_iqn {
   }
   int32 field_1 = 1;
   int32 field_2 = 2;
-  .com.ankama.dofus.server.game.protocol.unnamed_iqk.Unnamed_iqn.Unnamed_iql field_3 = 3;
+  .com.ankama.dofus.server.game.protocol.map.PlayAnimationOnMapEvent.Unnamed_iql field_3 = 3;
 }

@@ -231,7 +231,7 @@ message ObjectsRecycleResponse {
   }
   message Success {
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.inventory.ObjectsRecycleResponse.Success success = 1;
     .com.ankama.dofus.server.game.protocol.inventory.ObjectsRecycleResponse.Unnamed_iwf unnamed_iwf = 2;
   }
@@ -254,7 +254,7 @@ message ObjectFeedRequest {
 
 message InventoryOriginChangeRequest {
   repeated .com.ankama.dofus.server.game.protocol.common.InventoryOrigin additional_origins = 1;
-  .com.ankama.dofus.server.game.protocol.inventory.InventoryOriginContext field_3 = 3;
+  .com.ankama.dofus.server.game.protocol.inventory.InventoryOriginContext inventory_origin_context = 3;
 }
 
 message ObjectsDeletedEvent {

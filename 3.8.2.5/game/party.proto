@@ -147,7 +147,7 @@ message PartyMemberUpdateLightEvent {
 }
 
 message PartyKickOnCooldownEvent {
-  int64 field_1 = 1;
+  int64 cooldown = 1;
 }
 
 message FightAutoJoinDeactivationRequest {

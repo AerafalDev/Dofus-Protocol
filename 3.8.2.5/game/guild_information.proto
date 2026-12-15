@@ -159,7 +159,7 @@ message GuildListenRequest {
     SCOPE_RAIDS = 2;
   }
   bool listen = 1;
-  .com.ankama.dofus.server.game.protocol.guild.information.GuildListenRequest.Scope field_2 = 2;
+  .com.ankama.dofus.server.game.protocol.guild.information.GuildListenRequest.Scope scope = 2;
 }
 
 message GuildBulletinEvent {

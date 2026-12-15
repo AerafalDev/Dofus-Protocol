@@ -315,7 +315,7 @@ message PresetLineageUpdateResponse {
   }
   message Error {
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.preset.PresetLineageUpdateResponse.Success success = 1;
     .com.ankama.dofus.server.game.protocol.preset.PresetLineageUpdateResponse.Error error = 3;
   }

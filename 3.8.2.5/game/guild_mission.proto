@@ -29,7 +29,7 @@ message GuildMissionSubscribeUpdateResponse {
   }
   message Error {
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionSubscribeUpdateResponse.Error error = 1;
     .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionSubscribeUpdateResponse.Success success = 2;
   }
@@ -57,7 +57,7 @@ message GuildMissionPoolResponse {
   }
   message Error {
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionPoolResponse.Success success = 1;
     .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionPoolResponse.Error error = 2;
   }
@@ -81,7 +81,7 @@ message GuildMissionGeneratePoolResponse {
   }
   message Error {
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionGeneratePoolResponse.Error error = 1;
     .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionGeneratePoolResponse.Success success = 2;
   }
@@ -97,12 +97,12 @@ message GuildMission {
     }
     message None {
     }
-    oneof oneof_0 {
+    int32 objective_id = 4;
+    oneof content {
       .com.ankama.dofus.server.game.protocol.guild.mission.GuildMission.Objective.Completed completed = 2;
       .com.ankama.dofus.server.game.protocol.guild.mission.GuildMission.Objective.None none = 3;
       .com.ankama.dofus.server.game.protocol.guild.mission.GuildMission.Objective.Score score = 6;
     }
-    int32 objective_id = 4;
   }
   message Subscriber {
     string name = 1;
@@ -130,9 +130,9 @@ message GuildMissionRerollResponse {
   }
   message Error {
   }
-  oneof oneof_0 {
+  .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionRerollResponse.Error error = 3;
+  oneof result {
     .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionRerollResponse.Success success = 1;
-    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionRerollResponse.Error error = 4;
+    .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionRerollResponse.Error error_4 = 4;
   }
-  .com.ankama.dofus.server.game.protocol.guild.mission.GuildMissionRerollResponse.Error error_3 = 3;
 }

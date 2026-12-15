@@ -7,13 +7,6 @@ import "game/common.proto";
 message MapComplementaryInformationEvent {
   repeated .com.ankama.dofus.server.game.protocol.gamemap.MapObstacle obstacles = 1;
   repeated .com.ankama.dofus.server.game.protocol.common.FightCommonInformation fights = 2;
-  oneof specific_complementary_information {
-    .com.ankama.dofus.server.game.protocol.gamemap.MapComplementaryAnomalyInformation anomaly_information = 3;
-    .com.ankama.dofus.server.game.protocol.gamemap.MapComplementaryInHouseInformation in_house_information = 4;
-    .com.ankama.dofus.server.game.protocol.gamemap.MapComplementaryHavenBagInformation haven_bag_information = 5;
-    .com.ankama.dofus.server.game.protocol.common.MapCoordinates coordinates = 6;
-    .com.ankama.dofus.server.game.protocol.gamemap.MapComplementaryGuildHallInformation map_complementary_guild_hall_information = 10;
-  }
   bool has_aggressive_monsters = 7;
   repeated .com.ankama.dofus.server.game.protocol.common.StatedElement stated_elements = 8;
   repeated .com.ankama.dofus.server.game.protocol.common.InteractiveElement interactive_elements = 9;
@@ -22,6 +15,13 @@ message MapComplementaryInformationEvent {
   repeated .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation actors = 14;
   int32 subarea_id = 15;
   repeated .com.ankama.dofus.server.game.protocol.gamemap.ColoredCell colored_cells = 16;
+  oneof specific_complementary_information {
+    .com.ankama.dofus.server.game.protocol.gamemap.MapComplementaryAnomalyInformation anomaly_information = 3;
+    .com.ankama.dofus.server.game.protocol.gamemap.MapComplementaryInHouseInformation in_house_information = 4;
+    .com.ankama.dofus.server.game.protocol.gamemap.MapComplementaryHavenBagInformation haven_bag_information = 5;
+    .com.ankama.dofus.server.game.protocol.common.MapCoordinates coordinates = 6;
+    .com.ankama.dofus.server.game.protocol.gamemap.MapComplementaryGuildHallInformation map_complementary_guild_hall_information = 10;
+  }
 }
 
 message MapFightCountEvent {
@@ -29,7 +29,7 @@ message MapFightCountEvent {
 }
 
 message RefreshGuildHallInfoEvent {
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.gamemap.MyGuildHall my_guild_hall = 1;
     .com.ankama.dofus.server.game.protocol.gamemap.NotSelectedHall not_selected_hall = 2;
   }
@@ -53,7 +53,7 @@ message MyGuildHall {
 }
 
 message MapComplementaryGuildHallInformation {
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.gamemap.MyGuildHall my_guild_hall = 1;
     .com.ankama.dofus.server.game.protocol.gamemap.NotSelectedHall not_selected_hall = 2;
     .com.ankama.dofus.server.game.protocol.gamemap.OtherGuildHall other_guild_hall = 3;

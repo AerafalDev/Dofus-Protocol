@@ -172,7 +172,7 @@ message FightSlaveControlEvent {
 
 message TimelineRefreshEvent {
   message Turn {
-    oneof oneof_0 {
+    oneof content {
       .com.ankama.dofus.server.game.protocol.fight.TimelineRefreshEvent.TimelineFighter timeline_fighter = 1;
       .com.ankama.dofus.server.game.protocol.fight.TimelineRefreshEvent.AdditionalTurn additional_turn = 2;
     }
@@ -276,13 +276,13 @@ message FighterIdentity {
     int32 monster_id = 3;
   }
   int64 id = 2;
-  oneof oneof_0 {
+  .com.ankama.dofus.server.game.protocol.common.Team team = 7;
+  oneof identity {
     .com.ankama.dofus.server.game.protocol.fight.FighterIdentity.Summon summon = 3;
     .com.ankama.dofus.server.game.protocol.fight.FighterIdentity.Player player = 4;
     .com.ankama.dofus.server.game.protocol.fight.FighterIdentity.Monster monster = 5;
     .com.ankama.dofus.server.game.protocol.fight.FighterIdentity.Companion companion = 6;
   }
-  .com.ankama.dofus.server.game.protocol.common.Team team = 7;
 }
 
 message FightFighterStaticPoseEvent {
@@ -295,7 +295,7 @@ message FightFighterStaticPoseEvent {
 message FightScoreSource {
   message Configuration {
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.fight.FightScoreSource.Configuration configuration = 1;
     string field_2 = 2;
     int32 field_3 = 3;
@@ -389,13 +389,13 @@ message FightTurnExtraTimeEvent {
 message FightJoinRunningEvent {
   repeated .com.ankama.dofus.server.game.protocol.common.FightRemovableEffectExtendedInformation effects = 1;
   repeated .com.ankama.dofus.server.game.protocol.common.FightEffectTriggerCount fx_trigger_counts = 2;
-  int32 unknown3 = 3;
-  oneof oneof_0 {
+  int32 round = 3;
+  int32 unknown5 = 5;
+  repeated .com.ankama.dofus.server.game.protocol.common.FightMark marks = 8;
+  oneof content {
     .com.ankama.dofus.server.game.protocol.fight.FightSpectateResume fight_spectate_resume = 4;
     .com.ankama.dofus.server.game.protocol.fight.FightResume fight_resume = 7;
   }
-  int32 unknown5 = 5;
-  repeated .com.ankama.dofus.server.game.protocol.common.FightMark marks = 8;
 }
 
 message FightDisplayEvent {

@@ -47,13 +47,13 @@ message InfiniteDreamEndEvent {
   int32 bonus_level = 10;
   repeated .com.ankama.dofus.server.game.protocol.infinite.dream.Effect effects = 11;
   int32 scaled_level = 12;
-  oneof oneof_0 {
-    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEndEvent.Win win = 13;
-    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEndEvent.Lose lose = 14;
-  }
   int32 money = 15;
   .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamPlayer owner = 16;
   int32 unknown17 = 17;
+  oneof content {
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEndEvent.Win win = 13;
+    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEndEvent.Lose lose = 14;
+  }
 }
 
 message InfiniteDreamRollRequest {
@@ -75,15 +75,15 @@ message Bundle {
     RARITY_LEGENDARY = 3;
   }
   int32 life = 1;
-  int32 unknown2 = 2;
+  int32 icon_id = 2;
   bool is_not_available = 4;
   int32 level_bonus = 5;
   int32 roll = 6;
   int32 price = 7;
   int32 money = 8;
   repeated .com.ankama.dofus.server.game.protocol.infinite.dream.Effect effects = 9;
-  int32 unknown10 = 10;
-  .com.ankama.dofus.server.game.protocol.infinite.dream.Bundle.Rarity unknown11 = 11;
+  int32 id = 10;
+  .com.ankama.dofus.server.game.protocol.infinite.dream.Bundle.Rarity rarity = 11;
 }
 
 message InfiniteDreamExitEvent {
@@ -280,7 +280,7 @@ message InfiniteDreamEnterRequest {
     bool is_training = 3;
     int32 intensity = 4;
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEnterRequest.New new = 1;
     .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEnterRequest.Continue continue = 2;
   }

@@ -90,7 +90,7 @@ message GameActionFightEvent {
         repeated .com.ankama.dofus.server.game.protocol.common.SpawnInformation summons = 3;
         .com.ankama.dofus.server.game.protocol.common.FightCharacteristics characteristics = 4;
         int32 wave = 5;
-        .com.ankama.dofus.server.game.protocol.common.EntityLook unknown6 = 6;
+        .com.ankama.dofus.server.game.protocol.common.EntityLook look = 6;
         .com.ankama.dofus.server.game.protocol.game.action.EntitySpawnInformation spawn_information = 7;
       }
       repeated .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.Summons.SummonsByContextInformation.SummonContextInformation summons = 1;
@@ -133,12 +133,12 @@ message GameActionFightEvent {
   }
   message EffectRemove {
     int64 effect = 1;
-    oneof oneof_0 {
+    bool unknown3 = 3;
+    bool unknown6 = 6;
+    oneof content {
       int32 field_2 = 2;
       int32 field_4 = 4;
     }
-    bool unknown3 = 3;
-    bool unknown6 = 6;
   }
   message OverrideMapBehavior {
     repeated int32 cells = 1;
@@ -176,14 +176,14 @@ message GameActionFightEvent {
     bool field_1 = 1;
     .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.TargetedAbility.AbilityRefreshInfoTeam ability_refresh_info_team = 2;
     repeated .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.TargetedAbility.AbilityRefreshInfo ability_refresh_infos = 3;
-    oneof fight {
-      int32 weapon_generic_id = 4;
-      .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.TargetedAbility.SpellCast spell_cast = 5;
-    }
     .com.ankama.dofus.server.game.protocol.game.action.SpellCastCritical critical = 6;
     int32 destination_cell = 7;
     bool is_verbose = 8;
     int64 target_id = 9;
+    oneof fight {
+      int32 weapon_generic_id = 4;
+      .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.TargetedAbility.SpellCast spell_cast = 5;
+    }
   }
   message Vanish {
     int64 target_id = 1;
@@ -237,6 +237,8 @@ message GameActionFightEvent {
   message ChangeTeam {
     .com.ankama.dofus.server.game.protocol.common.Team team = 2;
   }
+  int64 source_id = 9;
+  int32 action_id = 38;
   oneof action {
     .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.LifePointsLost life_points_lost = 1;
     .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.LifePointsGain life_points_gain = 2;
@@ -276,8 +278,6 @@ message GameActionFightEvent {
     .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.ReflectSpell reflect_spell = 40;
     .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.SpellImmunity spell_immunity = 41;
   }
-  int64 source_id = 9;
-  int32 action_id = 38;
 }
 
 message SequenceStartEvent {

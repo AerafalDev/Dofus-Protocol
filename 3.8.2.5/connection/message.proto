@@ -13,7 +13,7 @@ enum GameType {
 }
 
 message LoginMessage {
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.connection.protocol.Request request = 1;
     .com.ankama.dofus.server.connection.protocol.Response response = 2;
     .com.ankama.dofus.server.connection.protocol.Event event = 3;

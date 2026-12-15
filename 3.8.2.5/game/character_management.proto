@@ -141,8 +141,8 @@ message CharacterDeletionPrepareEvent {
 }
 
 message CharacterListWithRemodelingEvent {
-  repeated .com.ankama.dofus.server.game.protocol.common.Character unknown1 = 1;
-  repeated .com.ankama.dofus.server.game.protocol.common.Character unknown2 = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.Character characters = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.Character characters_to_remodel = 2;
 }
 
 message CharacterSelectionRequest {

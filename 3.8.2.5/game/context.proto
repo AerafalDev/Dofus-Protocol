@@ -20,8 +20,8 @@ message ContextCreationRequest {
 }
 
 message RefreshMonsterBoostsEvent {
-  repeated .com.ankama.dofus.server.game.protocol.context.MonsterBoosts unknown1 = 1;
-  repeated .com.ankama.dofus.server.game.protocol.context.MonsterBoosts unknown2 = 2;
+  repeated .com.ankama.dofus.server.game.protocol.context.MonsterBoosts family_boosts = 1;
+  repeated .com.ankama.dofus.server.game.protocol.context.MonsterBoosts monster_boosts = 2;
 }
 
 message ShowCellEvent {

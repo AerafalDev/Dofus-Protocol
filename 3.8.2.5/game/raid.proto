@@ -34,7 +34,7 @@ message RunningRaidState {
     message Count {
       int32 progress = 1;
     }
-    oneof oneof_0 {
+    oneof content {
       .com.ankama.dofus.server.game.protocol.raid.RunningRaidState.GoalState.Count count = 1;
       .com.ankama.dofus.server.game.protocol.raid.RunningRaidState.GoalState.Valid valid = 2;
       .com.ankama.dofus.server.game.protocol.raid.RunningRaidState.GoalState.Invalid invalid = 3;
@@ -69,7 +69,7 @@ message RaidStartCanceledEvent {
   }
   message FailedToStartRaid {
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.raid.RaidStartCanceledEvent.SubscriptionsMissing subscriptions_missing = 1;
     .com.ankama.dofus.server.game.protocol.raid.RaidStartCanceledEvent.FailedToStartRaid failed_to_start_raid = 2;
     .com.ankama.dofus.server.game.protocol.raid.RaidStartCanceledEvent.DisconnectedParticipants disconnected_participants = 3;
@@ -136,7 +136,7 @@ message GuildRaidShowResponse {
     map<string, .com.ankama.dofus.server.game.protocol.raid.RaidInConstitution> raid_in_constitutions = 4;
     map<string, .com.ankama.dofus.server.game.protocol.raid.RaidInProgress> raid_in_progresses = 5;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.raid.GuildRaidShowResponse.Success success = 1;
     .com.ankama.dofus.server.game.protocol.raid.GuildRaidShowResponse.Error error = 2;
   }
@@ -265,7 +265,7 @@ message RunningRaidLeaveRequest {
 }
 
 message RaidStartedEvent {
-  .com.ankama.dofus.server.game.protocol.common.Unnamed_lfb party_warning = 1;
+  .com.ankama.dofus.server.game.protocol.common.PartyWarning party_warning = 1;
   int32 raid_id = 2;
   string field_3 = 3;
 }
@@ -357,7 +357,7 @@ message ShowAndListenRunningRaidResponse {
   message Success {
     .com.ankama.dofus.server.game.protocol.raid.RunningRaid running_raid = 1;
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.raid.ShowAndListenRunningRaidResponse.Result result = 1;
     .com.ankama.dofus.server.game.protocol.raid.ShowAndListenRunningRaidResponse.Success success = 2;
   }
@@ -369,7 +369,7 @@ message RaidStartAnswerResponse {
     RESULT_OCCUPIED_CANNOT_ACCEPT = 1;
     RESULT_VALUE_2 = 2;
   }
-  .com.ankama.dofus.server.game.protocol.raid.RaidStartAnswerResponse.Result field_2 = 2;
+  .com.ankama.dofus.server.game.protocol.raid.RaidStartAnswerResponse.Result result = 2;
 }
 
 message StopListeningRunningRaidRequest {
@@ -472,7 +472,7 @@ message RaidStartResponse {
   message RemoteParticipants {
     repeated .com.ankama.dofus.server.game.protocol.raid.OptionalPlayerInformation optional_player_informations = 1;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.raid.RaidStartResponse.SubscriptionsMissing subscriptions_missing = 1;
     .com.ankama.dofus.server.game.protocol.raid.RaidStartResponse.Error error = 2;
     .com.ankama.dofus.server.game.protocol.raid.RaidStartResponse.RemoteParticipants remote_participants = 3;
@@ -536,13 +536,13 @@ message RaidPurchasedEvent {
 }
 
 message RaidUpdatedEvent {
-  oneof oneof_0 {
+  string raid_uuid = 2;
+  oneof content {
     .com.ankama.dofus.server.game.protocol.raid.RaidInConstitution raid_in_constitution = 1;
     .com.ankama.dofus.server.game.protocol.raid.RaidInProgress raid_in_progress = 3;
     .com.ankama.dofus.server.game.protocol.raid.RaidFinished raid_finished = 4;
     .com.ankama.dofus.server.game.protocol.raid.RaidStarting raid_starting = 5;
   }
-  string raid_uuid = 2;
 }
 
 message RaidClaimRewardResponse {
@@ -571,7 +571,7 @@ message OptionalPlayerInformation {
   message Unknown {
     string field_2 = 2;
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.raid.OptionalPlayerInformation.Unknown unknown = 3;
     .com.ankama.dofus.server.game.protocol.raid.PlayerInformation player_information = 4;
   }
@@ -672,12 +672,12 @@ message RaidLadderCharacter {
 
 message RaidActive {
   .com.ankama.dofus.server.game.protocol.raid.RaidGuild raid_guild = 1;
-  oneof oneof_0 {
+  string raid_uid = 3;
+  oneof content {
     .com.ankama.dofus.server.game.protocol.raid.RaidInConstitution raid_in_constitution = 2;
     .com.ankama.dofus.server.game.protocol.raid.RaidStarting raid_starting = 4;
     .com.ankama.dofus.server.game.protocol.raid.RaidInProgress raid_in_progress = 5;
   }
-  string raid_uid = 3;
 }
 
 message RunningRaidJoinedEvent {

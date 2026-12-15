@@ -31,7 +31,7 @@ message ChangeEnabledViewResponse {
   message Failed {
     repeated .com.ankama.dofus.server.game.protocol.card.CardChangeError errors = 1;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.card.ChangeEnabledViewResponse.Failed failed = 1;
     .com.ankama.dofus.server.game.protocol.card.ChangeEnabledViewResponse.Success success = 2;
   }
@@ -68,7 +68,7 @@ message CardInfoResponse {
     }
     .com.ankama.dofus.server.game.protocol.card.CardInfoResponse.Failed.Reason reason = 1;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.card.CardInfoResponse.Failed failed = 1;
     .com.ankama.dofus.server.game.protocol.card.CardInfoResponse.Success success = 2;
   }
@@ -85,7 +85,7 @@ message ChangeBackgroundCardResponse {
   message Failed {
     repeated .com.ankama.dofus.server.game.protocol.card.CardChangeError errors = 1;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.card.ChangeBackgroundCardResponse.Success success = 1;
     .com.ankama.dofus.server.game.protocol.card.ChangeBackgroundCardResponse.Failed failed = 2;
   }
@@ -114,7 +114,7 @@ message ChangeDescriptionCardResponse {
   message Failed {
     repeated .com.ankama.dofus.server.game.protocol.card.CardChangeError errors = 1;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.card.ChangeDescriptionCardResponse.Failed failed = 2;
     .com.ankama.dofus.server.game.protocol.card.ChangeDescriptionCardResponse.Success success = 3;
   }
@@ -122,7 +122,7 @@ message ChangeDescriptionCardResponse {
 
 message CardViewResponse {
   message Success {
-    oneof oneof_0 {
+    oneof content {
       .com.ankama.dofus.server.game.protocol.card.CardViewResponse.SocialCard social_card = 1;
       .com.ankama.dofus.server.game.protocol.card.CardViewResponse.Unauthorized unauthorized = 2;
       .com.ankama.dofus.server.game.protocol.card.CardViewResponse.EquipmentCard equipment_card = 4;
@@ -203,7 +203,7 @@ message CardViewResponse {
         }
         repeated .com.ankama.dofus.server.game.protocol.card.CardViewResponse.LadderCard.Ranking.Arena.Position positions = 1;
       }
-      oneof oneof_0 {
+      oneof content {
         .com.ankama.dofus.server.game.protocol.card.CardViewResponse.LadderCard.Ranking.Dream dream = 1;
         .com.ankama.dofus.server.game.protocol.card.CardViewResponse.LadderCard.Ranking.Experience experience = 3;
         .com.ankama.dofus.server.game.protocol.card.CardViewResponse.LadderCard.Ranking.Achievement achievement = 4;
@@ -214,7 +214,7 @@ message CardViewResponse {
   }
   message Unauthorized {
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.card.CardViewResponse.Success success = 1;
     .com.ankama.dofus.server.game.protocol.card.CardViewResponse.Failed failed = 3;
   }
@@ -242,7 +242,7 @@ message CardOpenOutfitDraftResponse {
     .com.ankama.dofus.server.game.protocol.card.CardOpenOutfitDraftResponse.Failed.Unnamed_lcp unknown2 = 2;
   }
   .com.ankama.dofus.server.game.protocol.card.CardOpenOutfitDraftResponse.Unnamed_lcl unknown1 = 1;
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.card.CardOpenOutfitDraftResponse.Success success = 2;
     .com.ankama.dofus.server.game.protocol.card.CardOpenOutfitDraftResponse.Failed failed = 3;
   }
@@ -255,7 +255,7 @@ message ChangeHighlightedJobsResponse {
   message Failed {
     repeated .com.ankama.dofus.server.game.protocol.card.CardChangeError errors = 1;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.card.ChangeHighlightedJobsResponse.Success success = 2;
     .com.ankama.dofus.server.game.protocol.card.ChangeHighlightedJobsResponse.Failed failed = 3;
   }

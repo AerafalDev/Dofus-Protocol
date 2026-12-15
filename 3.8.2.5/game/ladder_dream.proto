@@ -18,8 +18,8 @@ message LadderDreamTopRequest {
   int32 server_id = 1;
 }
 
-message Unnamed_irn {
-  .com.ankama.dofus.server.game.protocol.ladder.dream.LadderDreamCharacter field_1 = 1;
+message LadderDreamCurrentResponse {
+  .com.ankama.dofus.server.game.protocol.ladder.dream.LadderDreamCharacter ladder_dream_character = 1;
 }
 
 message LadderDreamTopResponse {
@@ -47,6 +47,6 @@ message LadderDreamCharacter {
   string date = 8;
 }
 
-message Unnamed_iru {
-  repeated .com.ankama.dofus.server.game.protocol.ladder.dream.LadderDreamCharacter field_1 = 1;
+message LadderDreamSearchResponse {
+  repeated .com.ankama.dofus.server.game.protocol.ladder.dream.LadderDreamCharacter ladder_dream_characters = 1;
 }

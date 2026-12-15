@@ -58,7 +58,7 @@ message BreedRideResponse {
     map<string, .com.ankama.dofus.server.game.protocol.ride.Ride> babies = 4;
     map<string, .com.ankama.dofus.server.game.protocol.ride.Ride> updated_rides = 5;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.ride.BreedRideResponse.Success success = 1;
     .com.ankama.dofus.server.game.protocol.ride.BreedRideResponse.Error error = 2;
   }
@@ -78,7 +78,7 @@ message ApplyPaddockGaugeBoostResponse {
     repeated .com.ankama.dofus.server.game.protocol.ride.PaddockGaugeValue paddock_gauge_values = 2;
     map<int32, .com.ankama.dofus.server.game.protocol.ride.PaddockBoostConsumptionResult> paddock_boost_consumption_results = 5;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.ride.ApplyPaddockGaugeBoostResponse.Error error = 1;
     .com.ankama.dofus.server.game.protocol.ride.ApplyPaddockGaugeBoostResponse.Success success = 2;
   }
@@ -111,7 +111,7 @@ message ExtractRidesResponse {
     repeated string ride_ids = 1;
     map<int32, int32> resources = 2;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.ride.ExtractRidesResponse.Error error = 1;
     .com.ankama.dofus.server.game.protocol.ride.ExtractRidesResponse.Success success = 2;
   }
@@ -155,7 +155,7 @@ message MoveRidesToClosedPaddockResponse {
   message MovementResults {
     map<string, .com.ankama.dofus.server.game.protocol.ride.MoveRidesToClosedPaddockResponse.MovementResult> ride_results = 1;
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.ride.MoveRidesToClosedPaddockResponse.Error error = 1;
     .com.ankama.dofus.server.game.protocol.ride.MoveRidesToClosedPaddockResponse.MovementResults movement_results = 2;
   }
@@ -175,7 +175,7 @@ message ActivatePaddockGaugeResponse {
   message Success {
     repeated .com.ankama.dofus.server.game.protocol.ride.PaddockGauge deactivated_gauges = 1;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.ride.ActivatePaddockGaugeResponse.Error error = 1;
     .com.ankama.dofus.server.game.protocol.ride.ActivatePaddockGaugeResponse.Success success = 3;
   }
@@ -250,7 +250,7 @@ message BreedRideSimulationResponse {
     int64 new_level_ceiling = 4;
     int32 unknown5 = 5;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.ride.BreedRideSimulationResponse.Error error = 1;
     .com.ankama.dofus.server.game.protocol.ride.BreedRideSimulationResponse.Success success = 2;
   }
@@ -288,7 +288,7 @@ message GetRideGeneralInfoResponse {
   enum Error {
     ERROR_VALUE_0 = 0;
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.ride.GetRideGeneralInfoResponse.Error error = 1;
     .com.ankama.dofus.server.game.protocol.ride.GeneralRideInformation general_ride_information = 2;
   }
@@ -308,7 +308,7 @@ message SimulatePaddockGaugeBoostResponse {
     repeated .com.ankama.dofus.server.game.protocol.ride.PaddockGaugeValue paddock_gauge_values = 1;
     map<int32, .com.ankama.dofus.server.game.protocol.ride.PaddockBoostConsumptionResult> paddock_boost_consumption_results = 2;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.ride.SimulatePaddockGaugeBoostResponse.Success success = 1;
     .com.ankama.dofus.server.game.protocol.ride.SimulatePaddockGaugeBoostResponse.Error error = 2;
   }
@@ -327,7 +327,7 @@ message PaddockOpenResponse {
     .com.ankama.dofus.server.game.protocol.ride.Paddock paddock = 2;
     .com.ankama.dofus.server.game.protocol.ride.OpenPaddockState open_paddock_state = 3;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.ride.PaddockOpenResponse.Success success = 1;
     .com.ankama.dofus.server.game.protocol.ride.PaddockOpenResponse.Error error = 3;
   }
@@ -365,7 +365,7 @@ message PaddockOpenedBySkillEvent {
 message PaddockOpenRequest {
   message Here {
   }
-  oneof oneof_0 {
+  oneof content {
     .com.ankama.dofus.server.game.protocol.ride.PaddockOpenRequest.Here here = 1;
     int32 field_2 = 2;
   }
@@ -396,7 +396,7 @@ message CloneRidesResponse {
     string ride_id = 1;
     .com.ankama.dofus.server.game.protocol.ride.Ride ride = 2;
   }
-  oneof oneof_0 {
+  oneof result {
     .com.ankama.dofus.server.game.protocol.ride.CloneRidesResponse.Error error = 1;
     .com.ankama.dofus.server.game.protocol.ride.CloneRidesResponse.Success success = 2;
   }
