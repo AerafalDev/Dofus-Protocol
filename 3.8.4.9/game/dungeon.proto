@@ -178,12 +178,12 @@ message DungeonMatchmakingInformationResponse {
     }
   }
   message Dungeon {
-    int32 unknown1 = 1;
-    bool unknown2 = 2;
-    repeated int64 unknown3 = 3;
-    repeated int64 field_4 = 4;
+    int32 bonus = 1;
+    bool in_anomaly = 2;
+    repeated int64 no_key_characters = 3;
+    repeated int64 no_criterion_characters = 4;
     int32 dungeon_id = 5;
-    repeated int64 unknown6 = 6;
+    repeated int64 saved_characters = 6;
   }
   int64 reward_reset_delay = 1;
   repeated .com.ankama.dofus.server.game.protocol.dungeon.DungeonMatchmakingInformationResponse.Reward rewards = 2;

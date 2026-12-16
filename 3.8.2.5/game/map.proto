@@ -9,7 +9,7 @@ message PlayAnimationOnMapEvent {
     UNNAMED_IQL_VALUE_2 = 2;
     UNNAMED_IQL_VALUE_3 = 3;
   }
-  int32 field_1 = 1;
-  int32 field_2 = 2;
-  .com.ankama.dofus.server.game.protocol.map.PlayAnimationOnMapEvent.Unnamed_iql field_3 = 3;
+  int32 unknown1 = 1;
+  int32 unknown2 = 2;
+  .com.ankama.dofus.server.game.protocol.map.PlayAnimationOnMapEvent.Unnamed_iql unknown3 = 3;
 }

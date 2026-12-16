@@ -120,7 +120,7 @@ message TreasureHuntEvent {
     }
     .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntEvent.TreasureHuntPortalInfo.TreasureHuntPortalType portal_type = 1;
   }
-  int32 field_1 = 1;
+  int32 total_step_count = 1;
   int32 available_retry_count = 2;
   .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntType hunt_type = 3;
   int32 stage_count = 4;

@@ -143,8 +143,8 @@ message CardViewResponse {
       string name = 2;
     }
     message GuildInfo {
-      string unknown2 = 2;
-      int32 unknown3 = 3;
+      string field_2 = 2;
+      int32 field_3 = 3;
       .com.ankama.dofus.server.game.protocol.common.SocialEmblem social_emblem = 4;
     }
     message AllianceInfo {
@@ -159,13 +159,13 @@ message CardViewResponse {
     }
     .com.ankama.dofus.server.game.protocol.card.CardViewResponse.SocialCard.GuildInfo guild_info = 1;
     .com.ankama.dofus.server.game.protocol.card.CardViewResponse.SocialCard.AllianceInfo alliance_info = 2;
-    int32 unknown3 = 3;
+    int32 achievement_points = 3;
     map<int32, int32> jobs = 4;
     .com.ankama.dofus.server.game.protocol.common.AlignmentLightInformation alignment_light_information = 5;
     .com.ankama.dofus.server.game.protocol.card.CardViewResponse.SocialCard.SpouseInfo social_card_spouse_info = 6;
     string description = 7;
     .com.ankama.dofus.server.game.protocol.card.CardViewResponse.SocialCard.HouseInfo house_info = 8;
-    repeated int32 unknown9 = 9;
+    repeated int32 highlighted_jobs = 9;
   }
   message EquipmentCard {
     message Cosmetic {

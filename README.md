@@ -14,9 +14,9 @@ decodes the `google.protobuf.Any` type URLs the client sends.
 
 | Build | Files | Messages | Nested types | Enums | Fields | Enum values |
 | --- | --- | --- | --- | --- | --- | --- |
-| [3.8.4.9](3.8.4.9) | 102 | 1,637 | 412 | 272 | 4,670 | 1,563 |
-| [3.8.4.8](3.8.4.8) | 102 | 1,637 | 412 | 272 | 4,669 | 1,563 |
-| [3.8.2.5](3.8.2.5) | 102 | 1,637 | 412 | 272 | 4,672 | 1,563 |
+| [3.8.4.9](3.8.4.9) | 102 | 1,637 | 412 | 272 | 4,655 | 1,563 |
+| [3.8.4.8](3.8.4.8) | 102 | 1,637 | 412 | 272 | 4,655 | 1,563 |
+| [3.8.2.5](3.8.2.5) | 102 | 1,637 | 412 | 272 | 4,655 | 1,563 |
 
 These three builds are the same protocol, with the same numbers. 3.8.4.9 only gives the messages other obfuscated names,
 of four letters, so its `type-urls.json` is its own.
@@ -77,11 +77,11 @@ captures or from the official servers.
 
   | Build | Messages | Enums | Fields | Enum values | Files |
   | --- | --- | --- | --- | --- | --- |
-  | 3.8.4.9 | 8 of 2,049 | 55 of 272 | 862 of 4,670 (168 `field_`, 694 `unknown`) | 547 of 1,563 | none |
-  | 3.8.4.8 | 8 of 2,049 | 55 of 272 | 861 of 4,669 (167 `field_`, 694 `unknown`) | 547 of 1,563 | none |
-  | 3.8.2.5 | 8 of 2,049 | 55 of 272 | 866 of 4,672 (169 `field_`, 697 `unknown`) | 547 of 1,563 | none |
+  | 3.8.4.9 | 8 of 2,049 | 55 of 272 | 643 of 4,655 (98 `field_`, 545 `unknown`) | 547 of 1,563 | none |
+  | 3.8.4.8 | 8 of 2,049 | 55 of 272 | 643 of 4,655 (98 `field_`, 545 `unknown`) | 547 of 1,563 | none |
+  | 3.8.2.5 | 8 of 2,049 | 55 of 272 | 643 of 4,655 (98 `field_`, 545 `unknown`) | 547 of 1,563 | none |
 
-  Of the fields the 3.8.4.8 client actually reads, 95 % are named.
+  Of the fields the client actually reads, 97 % are named.
 
 - A oneof's name never travels on the wire and the client rarely keeps it. Where no name is known, it follows the
   usual convention: `result` for a oneof holding a `Success` message, else `content`.

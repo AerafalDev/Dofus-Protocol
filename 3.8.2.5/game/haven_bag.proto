@@ -115,8 +115,8 @@ message HavenBagRoomUpdateEvent {
     HAVEN_BAG_ROOM_ACTION_HAVEN_BAG_ROOM_UPDATE = 1;
   }
   message HavenBagRoomPreview {
-    int32 field_1 = 1;
-    int32 field_2 = 2;
+    int32 room_id = 1;
+    int32 theme_id = 2;
   }
   repeated .com.ankama.dofus.server.game.protocol.haven.bag.HavenBagRoomUpdateEvent.HavenBagRoomPreview previews = 2;
   .com.ankama.dofus.server.game.protocol.haven.bag.HavenBagRoomUpdateEvent.HavenBagRoomAction action = 3;

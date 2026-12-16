@@ -13,12 +13,12 @@ message WhoIsEvent {
   .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 6;
   int64 player_id = 7;
   string player_name = 8;
-  string unknown9 = 9;
+  string account_tag = 9;
   bool self = 10;
   .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 11;
   int32 area_id = 12;
   int32 origin_server_id = 13;
-  string unknown14 = 14;
+  string account_name = 14;
 }
 
 message DateEvent {
@@ -56,9 +56,8 @@ message WhoIsRequest {
 
 message SystemMessageDisplayEvent {
   bool hang_up = 1;
-  int32 unknown2 = 2;
   repeated string parameters = 3;
-  int32 unknown4 = 4;
+  int32 message_id = 4;
 }
 
 message BasicLatencyStatsRequest {

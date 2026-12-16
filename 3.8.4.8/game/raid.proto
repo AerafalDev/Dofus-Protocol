@@ -173,11 +173,10 @@ message RunningRaidFinishedEvent {
     REWARD_STATE_VALUE_2 = 2;
   }
   map<int32, .com.ankama.dofus.server.game.protocol.raid.RunningRaidFinishedEvent.RewardState> rewards = 1;
-  int64 unknown2 = 2;
-  int64 unknown3 = 3;
-  int32 unknown4 = 4;
-  bool unknown5 = 5;
-  repeated int32 unknown6 = 6;
+  int64 duration = 3;
+  int32 score = 4;
+  bool is_new_high_score = 5;
+  repeated int32 validated_goals = 6;
 }
 
 message RaidJoinResponse {
@@ -215,7 +214,7 @@ message RunningRaid {
     .com.ankama.dofus.server.game.protocol.raid.PlayerInformation player_information = 1;
     int32 health = 2;
     int32 group_id = 3;
-    .com.ankama.dofus.server.game.protocol.raid.RunningRaidParticipantState unknown4 = 4;
+    .com.ankama.dofus.server.game.protocol.raid.RunningRaidParticipantState state = 4;
   }
   string end_date = 1;
   .com.ankama.dofus.server.game.protocol.raid.RunningRaidState state = 2;
@@ -314,7 +313,7 @@ message RaidParticipant {
 }
 
 message RunningRaidUpdateCaptainRequest {
-  string field_1 = 1;
+  string captain_id = 1;
 }
 
 message RaidLeaveResponse {
@@ -482,9 +481,9 @@ message RaidStartResponse {
 }
 
 message RaidLadderShowAndListenResponse {
-  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry> unknown1 = 1;
-  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry> unknown2 = 2;
-  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadder> unknown3 = 3;
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry> field_1 = 1;
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry> field_2 = 2;
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadder> field_3 = 3;
   map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadder> field_4 = 4;
 }
 
@@ -510,8 +509,8 @@ message PlayerRaidShowAndListenResponse {
     repeated int32 unlocked_rewards = 2;
   }
   message ClaimedRewards {
-    repeated int32 unknown1 = 1;
-    int32 unknown2 = 2;
+    repeated int32 field_1 = 1;
+    int32 field_2 = 2;
   }
   .com.ankama.dofus.server.game.protocol.raid.RaidActive raid_active = 1;
   map<int32, .com.ankama.dofus.server.game.protocol.raid.PlayerRaidShowAndListenResponse.RaidResult> raid_results = 2;
@@ -584,7 +583,7 @@ message RaidInvitationEvent {
 }
 
 message RaidKickParticipantRequest {
-  string field_1 = 1;
+  string participant_id = 1;
   bool field_2 = 2;
   string raid_uuid = 3;
 }
@@ -627,16 +626,16 @@ message PlayerInformation {
   .com.ankama.dofus.server.game.protocol.common.Gender gender = 3;
   int32 breed = 4;
   string unknown5 = 5;
-  string field_6 = 6;
+  string uid = 6;
   string player_name = 7;
   .com.ankama.dofus.server.game.protocol.common.CharacterStatus character_status = 8;
 }
 
 message RaidStarting {
-  repeated string field_1 = 1;
+  repeated string ready_participant_ids = 1;
   repeated .com.ankama.dofus.server.game.protocol.raid.RaidParticipant raid_participants = 2;
   .com.ankama.dofus.server.game.protocol.raid.RaidNote raid_note = 3;
-  string field_4 = 4;
+  string start_date = 4;
   int32 guild_raid_id = 5;
 }
 

@@ -31,11 +31,10 @@ message QuestsEvent {
     int32 unknown1 = 1;
     int32 unknown2 = 2;
   }
-  repeated .com.ankama.dofus.server.game.protocol.quest.QuestsEvent.QuestFinished unknown1 = 1;
+  repeated .com.ankama.dofus.server.game.protocol.quest.QuestsEvent.QuestFinished finished_quests = 1;
   int64 player_id = 2;
   repeated int32 reinitialized_done_quests_ids = 3;
   repeated .com.ankama.dofus.server.game.protocol.quest.QuestActive active_quests = 4;
-  repeated .com.ankama.dofus.server.game.protocol.quest.QuestsEvent.QuestFinished unknown5 = 5;
 }
 
 message QuestStartRequest {

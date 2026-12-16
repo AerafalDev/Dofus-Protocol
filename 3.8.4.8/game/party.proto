@@ -42,8 +42,7 @@ message PartyRestrictedEvent {
 
 message PartyNewMemberEvent {
   int32 party_id = 1;
-  .com.ankama.dofus.server.game.protocol.common.Character unknown2 = 2;
-  .com.ankama.dofus.server.game.protocol.common.Character unknown3 = 3;
+  .com.ankama.dofus.server.game.protocol.common.Character member = 2;
 }
 
 message FightAutoJoinDeactivatedResponse {
@@ -58,7 +57,7 @@ message FightAutoJoinDeactivatedResponse {
 message PartyGuest {
   .com.ankama.dofus.server.game.protocol.common.EntityLook look = 1;
   repeated .com.ankama.dofus.server.game.protocol.common.PartyEntity entities = 2;
-  int64 unknown3 = 3;
+  int64 player_id = 3;
   string name = 4;
   .com.ankama.dofus.server.game.protocol.common.CharacterStatus status = 5;
   .com.ankama.dofus.server.game.protocol.common.Gender gender = 6;
@@ -180,7 +179,7 @@ message PartyFollowStatusUpdateEvent {
   bool unknown2 = 2;
   int64 player_id = 3;
   int32 party_id = 4;
-  bool field_5 = 5;
+  bool success = 5;
 }
 
 message PartyLocateMembersRequest {
@@ -215,13 +214,13 @@ message PartyLeaderUpdateEvent {
 }
 
 message PartyInvitationDetailsEvent {
-  string unknown1 = 1;
-  int64 unknown2 = 2;
+  string from_player_name = 1;
+  int64 from_player_id = 2;
   int32 party_id = 3;
   repeated .com.ankama.dofus.server.game.protocol.party.PartyGuest guests = 4;
-  string unknown5 = 5;
+  string party_name = 5;
   .com.ankama.dofus.server.game.protocol.party.PartyType party_type = 6;
-  int64 unknown7 = 7;
+  int64 leader_id = 7;
   repeated .com.ankama.dofus.server.game.protocol.common.Character members = 8;
 }
 

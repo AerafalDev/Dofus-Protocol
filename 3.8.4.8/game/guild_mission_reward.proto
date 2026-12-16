@@ -13,7 +13,7 @@ message GuildMissionCharacterClaimsResponse {
 }
 
 message GuildMissionCharacterRewards {
-  int32 unknown2 = 2;
+  int32 field_2 = 2;
   repeated .com.ankama.dofus.server.game.protocol.common.ObjectGidWithQuantity object_gid_with_quantities = 3;
 }
 

@@ -62,8 +62,8 @@ message LobbyListenStopRequest {
 }
 
 message OwnedLobby {
-  repeated .com.ankama.dofus.server.game.protocol.group.search.LobbyPlayerInformation unknown1 = 1;
-  repeated .com.ankama.dofus.server.game.protocol.group.search.LobbyPlayerInformation unknown2 = 2;
+  repeated .com.ankama.dofus.server.game.protocol.group.search.LobbyPlayerInformation blacklisted_players = 1;
+  repeated .com.ankama.dofus.server.game.protocol.group.search.LobbyPlayerInformation applicants = 2;
   .com.ankama.dofus.server.game.protocol.group.search.Lobby lobby = 3;
 }
 
@@ -100,20 +100,20 @@ message LobbyApplyAnswerEvent {
 }
 
 message Lobby {
-  int32 unknown1 = 1;
-  string unknown2 = 2;
+  int32 group_size = 1;
+  string description = 2;
   repeated int32 tag_ids = 4;
   .com.ankama.dofus.server.game.protocol.group.search.LobbyPlayerInformation player_information = 5;
   int32 type_id = 6;
-  int32 unknown7 = 7;
+  int32 min_level = 7;
   bool unknown8 = 8;
-  repeated int32 unknown9 = 9;
+  repeated int32 success_ids = 9;
   repeated .com.ankama.dofus.server.game.protocol.group.search.LobbyPlayerInformation player_informations = 10;
   int32 activity_id = 12;
-  bool unknown13 = 13;
+  bool is_auto_join = 13;
   bool unknown14 = 14;
   string uid = 15;
-  string unknown16 = 16;
+  string creation_date = 16;
 }
 
 message LobbyCreationRequest {
@@ -207,7 +207,7 @@ message LobbyCardInactiveWhileApplyingEvent {
 }
 
 message LobbyUpdatedEvent {
-  string unknown1 = 1;
+  string description = 1;
   string lobby_uid = 2;
   repeated int32 tag_ids = 3;
 }
@@ -253,7 +253,7 @@ message LobbyApplyAnswerResponse {
 
 message LobbyCreationResponse {
   .com.ankama.dofus.server.game.protocol.group.search.LobbyResult result = 1;
-  repeated int64 unknown2 = 2;
+  repeated int64 field_2 = 2;
   .com.ankama.dofus.server.game.protocol.group.search.Lobby lobby = 4;
 }
 

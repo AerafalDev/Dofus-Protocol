@@ -22,7 +22,7 @@ message ActivitySuggestionsRequest {
   int32 min_level = 1;
   int32 category_id = 2;
   string unknown3 = 3;
-  int32 field_4 = 4;
+  int32 cards_number = 4;
   int32 max_level = 5;
   int32 area_id = 6;
   .com.ankama.dofus.server.game.protocol.suggestion.ActivitySuggestionsRequest.Unnamed_cpil unknown7 = 7;

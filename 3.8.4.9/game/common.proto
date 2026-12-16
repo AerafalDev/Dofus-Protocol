@@ -486,7 +486,7 @@ message SpellCastCounterTarget {
 
 message AllianceInformation {
   message AllianceCardInformation {
-    int32 field_1 = 1;
+    int32 subarea_number = 1;
     int32 members_count = 2;
     int64 creation_date = 3;
     int32 tax_collectors_count = 4;
@@ -500,8 +500,8 @@ message AllianceInformation {
 }
 
 message FightTriggerPhaseEffect {
-  int32 field_1 = 1;
-  int32 field_2 = 2;
+  int32 unknown1 = 1;
+  int32 unknown2 = 2;
 }
 
 message FightEffectTriggerCount {
@@ -523,9 +523,9 @@ message GuildRecruitmentInformation {
   repeated int32 languages = 5;
   bool is_min_level_optional = 6;
   int32 current_min_achievement = 7;
-  bool field_8 = 8;
+  bool auto_locked = 8;
   .com.ankama.dofus.server.game.protocol.common.SocialRecruitmentType recruitment_type = 9;
-  string field_10 = 10;
+  string last_edit_player_name = 10;
   string title = 11;
   bool is_presentation_in_error = 12;
   int32 guild_id = 13;
@@ -709,7 +709,7 @@ message GuildLogbookEntry {
 
 message TaxCollectorStaticInformation {
   int32 first_name_id = 1;
-  int64 field_2 = 2;
+  int64 caller_id = 2;
   string uid = 3;
   int32 name_id = 5;
   .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance = 6;
@@ -755,7 +755,7 @@ message ActorPositionInformation {
               int32 league_id = 1;
               int32 ladder_position = 2;
               int32 unknown3 = 3;
-              int32 field_4 = 4;
+              int32 ornament_id = 4;
               int32 level = 5;
             }
             message ObjectUseOption {
@@ -845,8 +845,8 @@ message ActorPositionInformation {
           .com.ankama.dofus.server.game.protocol.common.Gender gender = 5;
         }
         message FightMutantInformation {
-          int32 field_1 = 1;
-          int32 field_2 = 2;
+          int32 monster_id = 1;
+          int32 power_level = 2;
         }
         int32 arena_league_id = 1;
         string name = 5;
@@ -910,9 +910,9 @@ message ObjectItemInventory {
   bool favorite = 3;
 }
 
-message CommonSpellItem {
-  int32 unknown1 = 1;
-  int32 unknown2 = 2;
+message FightTurn {
+  int32 order = 1;
+  int32 round = 2;
 }
 
 message FightTeamMemberMonster {
@@ -927,8 +927,8 @@ message FighterMonsterLightInformation {
 
 message CharacterRemodelingInformation {
   message CharacterToRemodelInformation {
-    int32 field_2 = 2;
-    int32 field_3 = 3;
+    int32 possible_change_mask = 2;
+    int32 mandatory_change_mask = 3;
   }
   .com.ankama.dofus.server.game.protocol.common.CharacterRemodelingInformation.CharacterToRemodelInformation character_to_remodel_information_value = 1;
   int32 lineage_id = 2;
@@ -943,7 +943,7 @@ message CharacterRemodelingInformation {
 message FightResultListEntry {
   message FightReward {
     repeated .com.ankama.dofus.server.game.protocol.common.FightResultListEntry.FightLoot fight_loots = 1;
-    int64 unknown2 = 2;
+    int64 kamas = 2;
   }
   message FightLoot {
     message Loot {
@@ -1040,7 +1040,7 @@ message TaxCollectorComplementaryInformation {
 
 message FightTeamMemberCharacter {
   message BasicAllianceInformation {
-    string field_1 = 1;
+    string alliance_tag = 1;
     string uuid = 2;
   }
   int32 level = 1;
@@ -1080,7 +1080,7 @@ message FightMark {
     int32 unknown3 = 3;
     .com.ankama.dofus.server.game.protocol.common.FightMark.MarkedCell.MarkCellsType cells_type = 4;
   }
-  int32 unknown1 = 1;
+  int32 cast_cell_id = 1;
   int32 mark_id = 2;
   bool active = 3;
   int32 effect_id = 4;
@@ -1091,11 +1091,11 @@ message FightMark {
   int32 mark_data_id = 10;
   int32 source_spell_grade = 11;
   .com.ankama.dofus.server.game.protocol.common.Team team = 12;
-  .com.ankama.dofus.server.game.protocol.common.CommonSpellItem unknown13 = 13;
+  .com.ankama.dofus.server.game.protocol.common.FightTurn end = 13;
   int32 trigger_spell_id = 14;
   int64 author_id = 15;
   int32 source_spell_id = 16;
-  .com.ankama.dofus.server.game.protocol.common.CommonSpellItem unknown17 = 17;
+  .com.ankama.dofus.server.game.protocol.common.FightTurn start = 17;
   int32 field_18 = 18;
 }
 
@@ -1125,7 +1125,7 @@ message Character {
           int32 weekly_tokens = 1;
           int32 total_tokens = 2;
         }
-        int32 field_1 = 1;
+        int32 mood_smiley_id = 1;
         bool haven_bag_shared = 2;
         .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation.SocialMember.GuildMember.PlayerNote note = 3;
         .com.ankama.dofus.server.game.protocol.common.Alignment alignment = 7;
@@ -1140,7 +1140,7 @@ message Character {
       int64 enrolment_date = 7;
       int32 breed = 8;
       int32 unknown9 = 9;
-      int64 field_10 = 10;
+      int64 account_id = 10;
       .com.ankama.dofus.server.game.protocol.common.Gender gender = 11;
     }
     message CharacterInformation {
@@ -1238,7 +1238,7 @@ message CharacteristicsInfo {
 message FightTeamMemberEntity {
   int64 unknown1 = 1;
   int32 companion_id = 2;
-  int32 field_3 = 3;
+  int32 level = 3;
   int64 master_id = 4;
 }
 
@@ -1311,7 +1311,7 @@ message HouseInstance {
   .com.ankama.dofus.server.game.protocol.common.AccountTag account_tag = 9;
   int64 price = 10;
   bool has_owner = 11;
-  bool field_12 = 12;
+  bool second_hand = 12;
   .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 14;
 }
 
@@ -1347,23 +1347,23 @@ message ObjectEffect {
   int32 action = 8;
   oneof effect {
     .com.ankama.dofus.server.game.protocol.common.ObjectEffect.ObjectEffectMinMaxValue min_max = 1;
-    int32 field_2 = 2;
+    int32 value_int = 2;
     .com.ankama.dofus.server.game.protocol.common.ObjectEffect.RideParents ride_parents = 3;
     .com.ankama.dofus.server.game.protocol.common.ObjectEffect.DofusDate date = 4;
     int64 duration_minute = 5;
     .com.ankama.dofus.server.game.protocol.common.ObjectEffect.PaddockGaugeEffect paddock_gauge_effect = 6;
     string value_string = 7;
     .com.ankama.dofus.server.game.protocol.common.ObjectEffect.MonsterCount monster_count = 9;
-    int32 field_10 = 10;
+    int32 creature_family = 10;
     .com.ankama.dofus.server.game.protocol.common.ObjectEffect.ObjectEffectDiceValue dice = 11;
   }
 }
 
 message SocialFight {
   .com.ankama.dofus.server.game.protocol.common.SocialFightInformation social_fight_info = 1;
-  repeated .com.ankama.dofus.server.game.protocol.common.Character unknown2 = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.Character defenders = 2;
   .com.ankama.dofus.server.game.protocol.common.FightPhaseInfo phase = 3;
-  repeated .com.ankama.dofus.server.game.protocol.common.Character unknown5 = 5;
+  repeated .com.ankama.dofus.server.game.protocol.common.Character attackers = 5;
 }
 
 message FighterTaxCollectorLightInformation {
@@ -1406,7 +1406,7 @@ message AlignmentLightInformation {
 }
 
 message FighterLightInformation {
-  int32 field_1 = 1;
+  int32 wave = 1;
   int32 breed = 2;
   .com.ankama.dofus.server.game.protocol.common.Gender gender = 5;
   int64 id = 6;
@@ -1479,15 +1479,15 @@ message SocialNoticeInformation {
   string content = 1;
   string last_modifier_name = 3;
   int64 last_modification_date = 4;
-  int64 field_5 = 5;
+  int64 last_modifier_id = 5;
 }
 
 message AlignmentInformation {
   message AlignmentExtendedInformation {
     int32 honor = 1;
-    int32 field_3 = 3;
+    int32 honor_next_grade_floor = 3;
     .com.ankama.dofus.server.game.protocol.common.AttackableStatus attackable = 4;
-    int32 field_5 = 5;
+    int32 honor_grade_floor = 5;
   }
   int32 level = 1;
   int32 character_power = 2;
@@ -1509,17 +1509,17 @@ message CharacterCharacteristics {
     UNNAMED_CTZA_VALUE_4 = 4;
   }
   int32 critical_hit_weapon = 1;
-  int64 unknown2 = 2;
+  int64 experience_bonus_limit = 2;
   int64 kamas = 3;
-  int64 unknown4 = 4;
-  int64 unknown5 = 5;
+  int64 experience = 4;
+  int64 experience_level_floor = 5;
   repeated .com.ankama.dofus.server.game.protocol.common.CharacterCharacteristic characteristics = 6;
   .com.ankama.dofus.server.game.protocol.common.CharacterCharacteristics.Unnamed_ctza unknown7 = 7;
   .com.ankama.dofus.server.game.protocol.common.AlignmentInformation alignment_information = 8;
   repeated .com.ankama.dofus.server.game.protocol.common.GlobalSpellModifier global_spell_modifiers = 9;
-  int64 unknown10 = 10;
+  int64 experience_next_level_floor = 10;
   repeated .com.ankama.dofus.server.game.protocol.common.SpellModifier spell_modifiers = 11;
-  int64 unknown12 = 12;
+  int64 probation_time = 12;
 }
 
 message GuildInformation {
@@ -1644,14 +1644,14 @@ message EquipmentItem {
 message AllianceRecruitmentInformation {
   string alliance_id = 1;
   int32 min_level = 2;
-  bool field_3 = 3;
+  bool invalidated_by_moderation = 3;
   int64 last_edit_date = 4;
   string title = 5;
-  string field_6 = 6;
+  string last_edit_player_name = 6;
   .com.ankama.dofus.server.game.protocol.common.SocialRecruitmentType recruitment_type = 7;
   bool is_min_level_optional = 8;
   repeated int32 language_ids = 9;
-  bool field_10 = 10;
+  bool auto_locked = 10;
   string presentation = 11;
   repeated int32 tag_ids = 12;
 }
@@ -1696,7 +1696,7 @@ message FightTriggeredEffect {
 message PartyUpdateCommonsInformation {
   int32 prospecting = 1;
   int32 max_life_points = 2;
-  int32 field_4 = 4;
+  int32 regen_rate = 4;
   int32 life_points = 5;
 }
 
@@ -1711,7 +1711,7 @@ message GameCharacterInformation {
   string account_tag = 2;
   string name = 3;
   int32 breed = 4;
-  int64 field_5 = 5;
+  int64 account_id = 5;
   .com.ankama.dofus.server.game.protocol.common.CharacterStatus status = 6;
   int64 id = 7;
   string account_nickname = 8;
@@ -1746,15 +1746,15 @@ message FightRemovableEffect {
     EFFECT_DISSIPATION_STATE_REALLY_NOT_DISSIPATED = 3;
   }
   bool critical = 1;
-  .com.ankama.dofus.server.game.protocol.common.CommonSpellItem unknown2 = 2;
+  .com.ankama.dofus.server.game.protocol.common.FightTurn end = 2;
   int32 parameter2 = 4;
   int32 parameter0 = 5;
-  .com.ankama.dofus.server.game.protocol.common.CommonSpellItem unknown6 = 6;
+  .com.ankama.dofus.server.game.protocol.common.FightTurn start = 6;
   .com.ankama.dofus.server.game.protocol.common.FightTrigger fight_trigger = 7;
   int32 spell_id = 8;
   int64 target_id = 10;
   int32 grade = 11;
-  int32 unknown12 = 12;
+  int32 effect_uid = 12;
   .com.ankama.dofus.server.game.protocol.common.FightRemovableEffect.EffectDissipationState dissipation_state = 13;
   int32 unknown14 = 14;
   .com.ankama.dofus.server.game.protocol.common.FightRemovableEffect.Kind kind = 15;

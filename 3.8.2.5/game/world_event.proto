@@ -55,9 +55,9 @@ message WorldEventRewardObject {
   }
   oneof content {
     .com.ankama.dofus.server.game.protocol.world.event.WorldEventRewardObject.Titles titles = 1;
-    int32 field_2 = 2;
-    int64 field_3 = 3;
-    int64 field_4 = 4;
+    int32 guild_xp = 2;
+    int64 kamas = 3;
+    int64 experience = 4;
     .com.ankama.dofus.server.game.protocol.world.event.WorldEventRewardObject.Ornaments ornaments = 5;
     .com.ankama.dofus.server.game.protocol.world.event.WorldEventRewardObject.Spells spells = 6;
     .com.ankama.dofus.server.game.protocol.world.event.WorldEventRewardObject.Emotes emotes = 7;

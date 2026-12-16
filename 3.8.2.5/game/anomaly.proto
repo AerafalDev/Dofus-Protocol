@@ -18,8 +18,8 @@ message AnomalySubareaInformationRequest {
 message AnomalySubareaInformationEvent {
   message AnomalySubareaInformation {
     bool has_anomaly = 2;
-    int32 field_3 = 3;
-    int32 field_4 = 4;
+    int32 reward_rate = 3;
+    int32 subarea_id = 4;
     int64 anomaly_closing_time = 5;
   }
   repeated .com.ankama.dofus.server.game.protocol.anomaly.AnomalySubareaInformationEvent.AnomalySubareaInformation subareas = 2;

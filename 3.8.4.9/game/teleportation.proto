@@ -52,10 +52,10 @@ message TeleportRequest {
 }
 
 message TeleportPlayerOfferEvent {
-  int64 field_1 = 1;
+  int64 map_id = 1;
   string message = 2;
   int32 time_left = 3;
-  int64 field_4 = 4;
+  int64 requester_id = 4;
 }
 
 message GroupTeleportPlayerOfferEvent {
@@ -73,8 +73,8 @@ message TeleportToBuddyClosedEvent {
 }
 
 message TeleportPlayerClosedEvent {
-  int64 field_1 = 1;
-  int64 field_3 = 3;
+  int64 map_id = 1;
+  int64 requester_id = 3;
 }
 
 message TeleportDestination {

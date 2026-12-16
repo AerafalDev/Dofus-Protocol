@@ -4,7 +4,7 @@ package com.ankama.dofus.server.game.protocol.admin.console;
 
 message Command {
   string unknown1 = 1;
-  string unknown2 = 2;
+  string alias = 2;
   string unknown3 = 3;
 }
 

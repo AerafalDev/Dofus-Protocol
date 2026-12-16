@@ -5,9 +5,9 @@ package com.ankama.dofus.server.game.protocol.roleplay;
 import "game/common.proto";
 
 message DelayedActionEvent {
-  int64 unknown1 = 1;
+  int64 character_id = 1;
   int32 object_gid = 2;
-  int64 unknown3 = 3;
+  int64 delayed_end_time = 3;
   .com.ankama.dofus.server.game.protocol.common.DelayedActionType delayed_action_type = 4;
 }
 
@@ -25,10 +25,9 @@ message PlayerFightFriendlyAnsweredEvent {
 }
 
 message StagingEvent {
-  int32 unknown1 = 1;
-  int32 unknown2 = 2;
-  int32 unknown3 = 3;
-  int32 unknown4 = 4;
+  int32 sequence_id = 1;
+  int32 progression = 2;
+  int32 intensity_multiplier = 4;
 }
 
 message MonsterNotAngryAtPlayerEvent {
@@ -40,7 +39,7 @@ message MonsterNotAngryAtPlayerEvent {
 message PersistentStagingEvent {
   int32 intensity_multiplier = 1;
   repeated int32 sequence_ids = 2;
-  string field_3 = 3;
+  string start_time = 3;
 }
 
 message AttackMonsterRequest {

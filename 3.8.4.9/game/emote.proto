@@ -4,7 +4,7 @@ package com.ankama.dofus.server.game.protocol.emote;
 
 message EmoteMassivePlayEvent {
   int32 emote_id = 2;
-  string unknown3 = 3;
+  string animation = 3;
   repeated int64 actors_ids = 4;
 }
 

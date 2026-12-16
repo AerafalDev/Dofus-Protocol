@@ -13,8 +13,7 @@ message BuyGuildBoostRequest {
 
 message GuildBoostPricesRefreshEvent {
   map<int32, int32> prices = 1;
-  int32 unknown2 = 2;
-  int32 unknown3 = 3;
+  int32 active_account_count = 3;
 }
 
 message GuildShopOpenResponse {

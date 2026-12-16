@@ -14,9 +14,9 @@ enum BidAction {
 
 message BakActionRequest {
   int32 rate = 1;
-  int64 field_2 = 2;
+  int64 kamas = 2;
   .com.ankama.dofus.server.game.protocol.bak.BidAction bid_action = 3;
-  int64 field_4 = 4;
+  int64 ogrines = 4;
 }
 
 message BakTransactionValidationRequest {

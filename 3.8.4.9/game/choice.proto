@@ -3,7 +3,7 @@ syntax = "proto3";
 package com.ankama.dofus.server.game.protocol.choice;
 
 message FightChoiceSelectionEvent {
-  bool unknown1 = 1;
+  bool multiple = 1;
   repeated .com.ankama.dofus.server.game.protocol.choice.Choice choices = 2;
   int32 selection_id = 3;
   int64 target_protocol_id = 4;
@@ -62,8 +62,8 @@ message ChoiceCancelRequest {
 message ChoiceSelectionEvent {
   repeated .com.ankama.dofus.server.game.protocol.choice.Choice choices = 1;
   int32 selection_id = 2;
-  bool unknown3 = 3;
-  bool unknown4 = 4;
+  bool multiple = 3;
+  bool is_cancellable = 4;
 }
 
 message GlobalChoiceSelectionEvent {

@@ -123,12 +123,12 @@ message FightStartingEvent {
 }
 
 message FightJoinEvent {
-  bool field_1 = 1;
+  bool is_fight_started = 1;
   bool unknown2 = 2;
   bool unknown3 = 3;
   repeated .com.ankama.dofus.server.game.protocol.fight.Unnamed_jzr cells = 4;
   bool unknown5 = 5;
   .com.ankama.dofus.server.game.protocol.common.FightType fight_type = 6;
   int32 time_max_before_fight_start = 8;
-  bool field_9 = 9;
+  bool can_say_ready = 9;
 }

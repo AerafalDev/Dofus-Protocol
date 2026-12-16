@@ -59,9 +59,9 @@ message KamasUpdateEvent {
 }
 
 message ObjectHarvestedWithBonusEvent {
-  int32 unknown1 = 1;
-  int32 unknown2 = 2;
-  int32 unknown3 = 3;
+  int32 quantity = 1;
+  int32 bonus_quantity = 2;
+  int32 object_gid = 3;
 }
 
 message ObjectUseOnCellRequest {
@@ -148,15 +148,14 @@ message ObjectAveragePricesHistoryEvent {
     int32 unknown3 = 3;
     string unknown4 = 4;
   }
-  repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesHistoryEvent.ObjectAveragePriceHistory unknown1 = 1;
+  repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesHistoryEvent.ObjectAveragePriceHistory field_1 = 1;
   repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesHistoryEvent.ObjectAveragePriceHistory month_price_history = 2;
-  repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesHistoryEvent.ObjectAveragePriceHistory unknown3 = 3;
+  repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesHistoryEvent.ObjectAveragePriceHistory field_3 = 3;
 }
 
 message ShortcutBarAddRequest {
   .com.ankama.dofus.server.game.protocol.common.Shortcut shortcut = 1;
-  .com.ankama.dofus.server.game.protocol.common.ShortcutBar unknown2 = 2;
-  .com.ankama.dofus.server.game.protocol.common.ShortcutBar unknown3 = 3;
+  .com.ankama.dofus.server.game.protocol.common.ShortcutBar bar_type = 2;
 }
 
 message ShortcutBarRemovedEvent {
@@ -180,8 +179,7 @@ message ObjectsQuantityEvent {
 
 message StorageInventoryContentEvent {
   repeated .com.ankama.dofus.server.game.protocol.common.ObjectItemInventory objects = 1;
-  int64 unknown2 = 2;
-  int64 unknown3 = 3;
+  int64 kamas = 3;
 }
 
 message ObjectUseMultipleRequest {

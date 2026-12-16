@@ -16,7 +16,7 @@ message FightScoreUpdateEvent {
 
 message FightEndEvent {
   int32 budget = 1;
-  int32 field_2 = 2;
+  int32 loot_share_limit_malus = 2;
   repeated .com.ankama.dofus.server.game.protocol.common.NamedPartyTeamWithOutcome named_party_teams_outcomes = 3;
   repeated .com.ankama.dofus.server.game.protocol.common.FightResultListEntry results = 4;
   int32 score = 5;
@@ -89,7 +89,7 @@ message FightBoostUpdateStateEvent {
 
 message FightBoostAddEvent {
   .com.ankama.dofus.server.game.protocol.common.FightRemovableEffectExtendedInformation unknown1 = 1;
-  .com.ankama.dofus.server.game.protocol.common.FightRemovableEffectExtendedInformation unknown3 = 3;
+  .com.ankama.dofus.server.game.protocol.common.FightRemovableEffectExtendedInformation field_3 = 3;
 }
 
 message FightResumeSlave {
@@ -125,10 +125,10 @@ message Unnamed_cshf {
 }
 
 message FightTurnEvent {
-  int32 unknown1 = 1;
+  int32 order = 1;
   int32 remaining_time = 2;
-  int32 field_3 = 3;
-  int32 field_4 = 4;
+  int32 base_time = 3;
+  int32 extra_time = 4;
   string additional_id = 5;
   int32 unknown6 = 6;
   int64 character_id = 7;
@@ -182,7 +182,7 @@ message TimelineRefreshEvent {
     int64 fighter_id = 2;
   }
   message AdditionalTurn {
-    string field_1 = 1;
+    string additional_id = 1;
     int64 fighter_id = 2;
   }
   repeated .com.ankama.dofus.server.game.protocol.fight.TimelineRefreshEvent.Turn turns = 1;
@@ -212,8 +212,8 @@ message FightBoostRemoveEvent {
     UNNAMED_CSIA_VALUE_7 = 7;
   }
   .com.ankama.dofus.server.game.protocol.fight.FightBoostRemoveEvent.Unnamed_csia unknown1 = 1;
-  int32 unknown2 = 2;
-  int64 unknown3 = 3;
+  int32 buff_id = 2;
+  int64 entity_id = 3;
 }
 
 message FightResume {
@@ -252,13 +252,13 @@ message FightApplyGlobalSpellModifierEvent {
 }
 
 message BaseStatistics {
-  int32 unknown1 = 1;
-  int32 unknown2 = 2;
-  int32 unknown3 = 3;
-  int32 unknown4 = 4;
-  int32 unknown5 = 5;
-  int32 unknown6 = 6;
-  int32 unknown7 = 7;
+  int32 shield_applied = 1;
+  int32 heal_received = 2;
+  int32 damage_done = 3;
+  int32 heal_done = 4;
+  int32 damage_blocked = 5;
+  int32 damage_taken = 6;
+  int32 enemies_finished = 7;
 }
 
 message FighterIdentity {
@@ -400,16 +400,14 @@ message FightJoinRunningEvent {
 
 message FightDisplayEvent {
   message DisplayLife {
-    int64 unknown1 = 1;
+    int64 entity_id = 1;
   }
   message DisplayScore {
-    int32 unknown1 = 1;
     .com.ankama.dofus.server.game.protocol.fight.FightScoreSource fight_score_source = 2;
-    int32 unknown3 = 3;
+    int32 score = 3;
   }
   .com.ankama.dofus.server.game.protocol.fight.FightDisplayEvent.DisplayLife display_life = 1;
-  .com.ankama.dofus.server.game.protocol.fight.FightDisplayEvent.DisplayScore unknown2 = 2;
-  .com.ankama.dofus.server.game.protocol.fight.FightDisplayEvent.DisplayScore unknown3 = 3;
+  .com.ankama.dofus.server.game.protocol.fight.FightDisplayEvent.DisplayScore display_score = 2;
 }
 
 message FightExternalInformation {

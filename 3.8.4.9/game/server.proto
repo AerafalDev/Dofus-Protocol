@@ -5,13 +5,13 @@ package com.ankama.dofus.server.game.protocol.server;
 import "game/common.proto";
 
 message ServerSettingsEvent {
-  bool unknown1 = 1;
+  bool field_1 = 1;
   int32 community_id = 2;
-  int32 unknown3 = 3;
+  int32 field_3 = 3;
   .com.ankama.dofus.server.game.protocol.common.ServerType game_type = 4;
   string language = 5;
   int32 unknown6 = 6;
-  bool unknown7 = 7;
+  bool field_7 = 7;
 }
 
 message ServerExperienceModifierEvent {

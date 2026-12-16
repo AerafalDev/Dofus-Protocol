@@ -11,7 +11,7 @@ message PurchasableDialogEvent {
   bool second_hand = 2;
   int32 purchasable_instance_id = 3;
   .com.ankama.dofus.server.game.protocol.element.PurchasableDialogEvent.PurchasableDialogAction action_value = 4;
-  int64 field_5 = 5;
+  int64 price = 5;
 }
 
 message LockableCodeResultEvent {

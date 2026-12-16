@@ -86,7 +86,6 @@ message GameActionFightEvent {
     message SummonsByContextInformation {
       message SummonContextInformation {
         int64 field_1 = 1;
-        .com.ankama.dofus.server.game.protocol.common.EntityLook unknown2 = 2;
         repeated .com.ankama.dofus.server.game.protocol.common.SpawnInformation summons = 3;
         .com.ankama.dofus.server.game.protocol.common.FightCharacteristics characteristics = 4;
         int32 wave = 5;
@@ -132,12 +131,12 @@ message GameActionFightEvent {
     int64 target_id = 4;
   }
   message EffectRemove {
-    int64 effect = 1;
+    int64 entity_id = 1;
     bool unknown3 = 3;
     bool unknown6 = 6;
     oneof content {
-      int32 field_2 = 2;
-      int32 field_4 = 4;
+      int32 effect_id = 2;
+      int32 buff_id = 4;
     }
   }
   message OverrideMapBehavior {
@@ -173,7 +172,7 @@ message GameActionFightEvent {
       int32 global_cast_count = 1;
       repeated .com.ankama.dofus.server.game.protocol.common.SpellCastCounterTarget spell_cast_counter_targets = 3;
     }
-    bool field_1 = 1;
+    bool silent_cast = 1;
     .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.TargetedAbility.AbilityRefreshInfoTeam ability_refresh_info_team = 2;
     repeated .com.ankama.dofus.server.game.protocol.game.action.GameActionFightEvent.TargetedAbility.AbilityRefreshInfo ability_refresh_infos = 3;
     .com.ankama.dofus.server.game.protocol.game.action.SpellCastCritical critical = 6;
@@ -309,8 +308,8 @@ message EntitySpawnInformation {
   message Monster {
     int32 monster_gid = 1;
     oneof invocation_information {
-      int32 field_2 = 2;
-      int32 field_3 = 3;
+      int32 grade = 2;
+      int32 level = 3;
     }
   }
   message Character {

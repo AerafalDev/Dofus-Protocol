@@ -14,10 +14,10 @@ message ArenaRegisterRequest {
 }
 
 message SurrenderVoteStartEvent {
-  int32 unknown1 = 1;
+  int32 participant_number = 1;
   bool already_casted_vote = 2;
-  int32 unknown3 = 3;
-  int32 unknown4 = 4;
+  int32 vote_duration = 3;
+  int32 casted_vote_number = 4;
 }
 
 message ArenaStateResponse {
@@ -43,26 +43,26 @@ message ArenaFighterIdleEvent {
 
 message ArenaEndSeasonRewardEvent {
   int32 season_id = 1;
-  int32 field_2 = 2;
+  int32 ladder_position = 2;
   int32 arena_league_id = 3;
-  bool field_4 = 4;
+  bool end_season_reward = 4;
 }
 
 message ArenaUpdatePlayerInformationEvent {
   message ArenaRank {
     message LeagueRanking {
-      int32 field_1 = 1;
-      int32 field_2 = 2;
+      int32 rating = 1;
+      int32 ladder_position = 2;
       int32 arena_league_id = 3;
     }
     .com.ankama.dofus.server.game.protocol.arena.ArenaUpdatePlayerInformationEvent.ArenaRank.LeagueRanking league_ranking_value = 1;
     int32 season_fight_count = 2;
     .com.ankama.dofus.server.game.protocol.arena.ArenaType arena_type = 3;
     int32 daily_fight_count = 4;
-    int32 field_5 = 5;
+    int32 best_rating = 5;
     int32 daily_victory_count = 6;
     int32 arena_league_id = 7;
-    int32 field_8 = 8;
+    int32 fight_needed_for_ladder = 8;
     int32 season_victory_count = 9;
   }
   repeated .com.ankama.dofus.server.game.protocol.arena.ArenaUpdatePlayerInformationEvent.ArenaRank arena_ranks = 2;

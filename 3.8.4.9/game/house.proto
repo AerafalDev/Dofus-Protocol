@@ -103,20 +103,20 @@ message HousesToSellEvent {
     int32 nb_chest = 1;
     int32 sub_area_id = 2;
     int32 nb_room = 3;
-    bool field_4 = 4;
+    bool second_hand = 4;
     string owner_name = 5;
-    bool field_6 = 6;
+    bool is_locked = 6;
     int64 price = 7;
     .com.ankama.dofus.server.game.protocol.common.MapCoordinates coordinates = 8;
     string owner_tag = 9;
     int32 guild_house_id = 10;
     string owner_character_name = 11;
     repeated int32 skills_ids = 12;
-    int32 field_13 = 13;
+    int32 instance_id = 13;
     bool has_owner = 14;
   }
-  int32 unknown1 = 1;
-  int32 unknown2 = 2;
+  int32 total_page = 1;
+  int32 page_index = 2;
   repeated .com.ankama.dofus.server.game.protocol.house.HousesToSellEvent.HouseToSell houses = 3;
 }
 

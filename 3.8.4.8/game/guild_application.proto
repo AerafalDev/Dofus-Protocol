@@ -28,7 +28,7 @@ message GuildApplicationSubmitRequest {
   string desired_achievement_points_range = 3;
   int32 guild_id = 4;
   string recruitment_filters = 5;
-  string field_6 = 6;
+  string search_name_filter = 6;
   string desired_level_range = 8;
   string play_time_tags = 9;
   string application_text = 10;
@@ -82,7 +82,7 @@ message GuildApplicationModifiedEvent {
 
 message GuildApplicationsEvent {
   repeated .com.ankama.dofus.server.game.protocol.common.SocialApplicationInformation applies = 1;
-  int64 unknown2 = 2;
+  int64 total = 2;
   int64 unknown3 = 3;
   int64 unknown4 = 4;
 }

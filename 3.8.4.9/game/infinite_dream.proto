@@ -242,19 +242,19 @@ message InfiniteDreamInformationEvent {
     int32 unknown5 = 5;
     int32 unknown6 = 6;
   }
-  int32 unknown1 = 1;
-  int32 unknown2 = 2;
+  int32 intensity = 1;
+  int32 field_2 = 2;
   repeated .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamInformationEvent.RoomPortalElement room_portal_elements = 3;
-  int32 unknown4 = 4;
-  bool unknown5 = 5;
+  int32 map_reward = 4;
+  bool field_5 = 5;
   bool training = 6;
   int32 achievement_id = 7;
   repeated .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamInformationEvent.Monster monsters = 8;
   repeated .com.ankama.dofus.server.game.protocol.infinite.dream.Bundle bundles = 9;
   int32 roll = 10;
-  .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamStage unknown11 = 11;
+  .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamStage stage = 11;
   repeated .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamVisibleMap map_data_list = 12;
-  int32 unknown13 = 13;
+  int32 xp_reward = 13;
   string seed = 14;
   bool field_15 = 15;
   repeated .com.ankama.dofus.server.game.protocol.infinite.dream.Effect effects = 16;

@@ -64,8 +64,8 @@ message PlaySpellScriptOnNpcEvent {
 message NpcsMapQuestStatusUpdateEvent {
   message MapNpcQuest {
     message NpcWithQuest {
-      repeated int32 field_1 = 1;
-      repeated int32 field_3 = 3;
+      repeated int32 quests_to_validate = 1;
+      repeated int32 quests_to_start = 3;
       int32 npc_id = 4;
     }
     int64 map_id = 1;

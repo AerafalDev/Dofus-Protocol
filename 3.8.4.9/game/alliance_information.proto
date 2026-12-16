@@ -72,10 +72,10 @@ message AllianceFactsEvent {
 }
 
 message AllianceSummaryEvent {
-  int64 unknown2 = 2;
-  int64 unknown3 = 3;
+  int64 total = 2;
+  int64 count = 3;
   repeated .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliances = 4;
-  int64 unknown5 = 5;
+  int64 offset = 5;
 }
 
 message AllianceMotdSetRequest {

@@ -187,18 +187,18 @@ message Ride {
     int32 unknown3 = 3;
   }
   message Parents {
-    int32 unknown1 = 1;
-    int32 unknown2 = 2;
+    int32 second_parent = 1;
+    int32 first_parent = 2;
   }
   int32 field_1 = 1;
   bool is_sterile = 2;
-  repeated .com.ankama.dofus.server.game.protocol.ride.RideAbility unknown3 = 3;
+  repeated .com.ankama.dofus.server.game.protocol.ride.RideAbility abilities = 3;
   int32 serenity = 4;
   int32 experience = 5;
   string name = 6;
   bool is_male = 7;
   repeated .com.ankama.dofus.server.game.protocol.ride.Ride.GaugeValue gauge_values = 8;
-  bool unknown9 = 9;
+  bool is_senile = 9;
   repeated .com.ankama.dofus.server.game.protocol.common.ObjectEffect object_effects = 10;
   int32 object_gid = 11;
   .com.ankama.dofus.server.game.protocol.ride.Ride.Parents parents = 12;
@@ -373,8 +373,7 @@ message PaddockOpenRequest {
 
 message RideRefreshEvent {
   .com.ankama.dofus.server.game.protocol.ride.GeneralRideInformation general_ride_information = 1;
-  .com.ankama.dofus.server.game.protocol.ride.Paddock unknown2 = 2;
-  .com.ankama.dofus.server.game.protocol.ride.Paddock unknown3 = 3;
+  .com.ankama.dofus.server.game.protocol.ride.Paddock paddock = 2;
 }
 
 message PaddockBoostConsumptionResult {
@@ -447,7 +446,7 @@ message AddRidesFromItemResponse {
     .com.ankama.dofus.server.game.protocol.ride.Ride ride = 1;
     string unknown2 = 2;
   }
-  map<int32, .com.ankama.dofus.server.game.protocol.ride.AddRidesFromItemResponse.Error> unknown1 = 1;
+  map<int32, .com.ankama.dofus.server.game.protocol.ride.AddRidesFromItemResponse.Error> errors = 1;
   map<int32, .com.ankama.dofus.server.game.protocol.ride.AddRidesFromItemResponse.Success> successes = 2;
 }
 

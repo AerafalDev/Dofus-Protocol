@@ -129,8 +129,8 @@ message MapRunningFightDetailsRequest {
 }
 
 message MapRunningFightDetailsExtendedEvent {
-  repeated .com.ankama.dofus.server.game.protocol.common.FighterLightInformation unknown1 = 1;
-  repeated .com.ankama.dofus.server.game.protocol.common.FighterLightInformation unknown3 = 3;
+  repeated .com.ankama.dofus.server.game.protocol.common.FighterLightInformation attackers = 1;
+  repeated .com.ankama.dofus.server.game.protocol.common.FighterLightInformation defenders = 3;
   repeated .com.ankama.dofus.server.game.protocol.common.NamedPartyTeam named_party_teams = 4;
   int32 fight_id = 5;
 }

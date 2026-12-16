@@ -49,9 +49,9 @@ message ForgettableSpellEquipmentSlotsEvent {
 }
 
 message SpellsEvent {
-  repeated .com.ankama.dofus.server.game.protocol.spell.SpellItem unknown1 = 1;
+  repeated .com.ankama.dofus.server.game.protocol.spell.SpellItem human_spells = 1;
   bool spell_visualisation = 2;
-  repeated .com.ankama.dofus.server.game.protocol.spell.SpellItem unknown3 = 3;
+  repeated .com.ankama.dofus.server.game.protocol.spell.SpellItem mutant_spells = 3;
 }
 
 message ForgettableSpellDeletionEvent {
