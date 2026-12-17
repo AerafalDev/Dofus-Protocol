@@ -266,7 +266,7 @@ message RunningRaidLeaveRequest {
 message RaidStartedEvent {
   .com.ankama.dofus.server.game.protocol.common.PartyWarning party_warning = 1;
   int32 raid_id = 2;
-  string field_3 = 3;
+  string answer_deadline = 3;
 }
 
 message RaidMoveGroupRequest {
@@ -481,10 +481,10 @@ message RaidStartResponse {
 }
 
 message RaidLadderShowAndListenResponse {
-  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry> field_1 = 1;
-  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry> field_2 = 2;
-  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadder> field_3 = 3;
-  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadder> field_4 = 4;
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry> last_week_ladder_entries = 1;
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry> current_week_ladder_entries = 2;
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadder> last_week_ladders = 3;
+  map<int32, .com.ankama.dofus.server.game.protocol.raid.RaidLadder> current_week_ladders = 4;
 }
 
 message RunningRaidUpdateCaptainResponse {
@@ -509,8 +509,8 @@ message PlayerRaidShowAndListenResponse {
     repeated int32 unlocked_rewards = 2;
   }
   message ClaimedRewards {
-    repeated int32 field_1 = 1;
-    int32 field_2 = 2;
+    repeated int32 reward_ids = 1;
+    int32 guild_raid_id = 2;
   }
   .com.ankama.dofus.server.game.protocol.raid.RaidActive raid_active = 1;
   map<int32, .com.ankama.dofus.server.game.protocol.raid.PlayerRaidShowAndListenResponse.RaidResult> raid_results = 2;
@@ -568,7 +568,7 @@ message RaidInactiveEvent {
 
 message OptionalPlayerInformation {
   message Unknown {
-    string field_2 = 2;
+    string uid = 2;
   }
   oneof content {
     .com.ankama.dofus.server.game.protocol.raid.OptionalPlayerInformation.Unknown unknown = 3;
@@ -681,7 +681,7 @@ message RaidActive {
 
 message RunningRaidJoinedEvent {
   .com.ankama.dofus.server.game.protocol.raid.RunningRaid running_raid = 1;
-  string field_2 = 2;
+  string raid_id = 2;
 }
 
 message RaidUpdateCaptainResponse {
@@ -700,6 +700,6 @@ message RaidUpdateCaptainResponse {
 
 message RaidLadder {
   repeated .com.ankama.dofus.server.game.protocol.raid.RaidLadderEntry entries = 1;
-  int32 field_3 = 3;
+  int32 participants_count = 3;
   int32 unknown4 = 4;
 }

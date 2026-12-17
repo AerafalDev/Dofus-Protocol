@@ -190,7 +190,7 @@ message Ride {
     int32 second_parent = 1;
     int32 first_parent = 2;
   }
-  int32 field_1 = 1;
+  int32 level = 1;
   bool is_sterile = 2;
   repeated .com.ankama.dofus.server.game.protocol.ride.RideAbility abilities = 3;
   int32 serenity = 4;
@@ -367,7 +367,7 @@ message PaddockOpenRequest {
   }
   oneof content {
     .com.ankama.dofus.server.game.protocol.ride.PaddockOpenRequest.Here here = 1;
-    int32 field_2 = 2;
+    int32 paddock_index = 2;
   }
 }
 

@@ -123,7 +123,7 @@ message LobbyCreationRequest {
   bool is_auto_join = 4;
   int32 activity_id = 5;
   repeated int32 unknown6 = 6;
-  bool field_7 = 7;
+  bool suspend_applications = 7;
   int32 min_level = 8;
   repeated int32 tag_ids = 9;
   bool add_group_member = 10;
@@ -253,7 +253,7 @@ message LobbyApplyAnswerResponse {
 
 message LobbyCreationResponse {
   .com.ankama.dofus.server.game.protocol.group.search.LobbyResult result = 1;
-  repeated int64 field_2 = 2;
+  repeated int64 not_added_party_member_ids = 2;
   .com.ankama.dofus.server.game.protocol.group.search.Lobby lobby = 4;
 }
 

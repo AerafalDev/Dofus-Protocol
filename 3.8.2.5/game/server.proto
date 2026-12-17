@@ -5,13 +5,13 @@ package com.ankama.dofus.server.game.protocol.server;
 import "game/common.proto";
 
 message ServerSettingsEvent {
-  bool field_1 = 1;
+  bool spectator_lock_enabled = 1;
   int32 community_id = 2;
   int32 field_3 = 3;
   .com.ankama.dofus.server.game.protocol.common.ServerType game_type = 4;
   string language = 5;
   int32 unknown6 = 6;
-  bool field_7 = 7;
+  bool is_mono_account = 7;
 }
 
 message ServerExperienceModifierEvent {

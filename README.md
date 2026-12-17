@@ -77,11 +77,11 @@ captures or from the official servers.
 
   | Build | Messages | Enums | Fields | Enum values | Files |
   | --- | --- | --- | --- | --- | --- |
-  | 3.8.4.9 | 8 of 2,049 | 55 of 272 | 643 of 4,655 (98 `field_`, 545 `unknown`) | 547 of 1,563 | none |
-  | 3.8.4.8 | 8 of 2,049 | 55 of 272 | 643 of 4,655 (98 `field_`, 545 `unknown`) | 547 of 1,563 | none |
-  | 3.8.2.5 | 8 of 2,049 | 55 of 272 | 643 of 4,655 (98 `field_`, 545 `unknown`) | 547 of 1,563 | none |
+  | 3.8.4.9 | 6 of 2,049 | 55 of 272 | 604 of 4,655 (59 `field_`, 545 `unknown`) | 547 of 1,563 | none |
+  | 3.8.4.8 | 6 of 2,049 | 55 of 272 | 604 of 4,655 (59 `field_`, 545 `unknown`) | 547 of 1,563 | none |
+  | 3.8.2.5 | 6 of 2,049 | 55 of 272 | 604 of 4,655 (59 `field_`, 545 `unknown`) | 547 of 1,563 | none |
 
-  Of the fields the client actually reads, 97 % are named.
+  Of the fields the client actually reads, 98.7 % are named.
 
 - A oneof's name never travels on the wire and the client rarely keeps it. Where no name is known, it follows the
   usual convention: `result` for a oneof holding a `Success` message, else `content`.

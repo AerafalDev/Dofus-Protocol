@@ -14,7 +14,7 @@ message Bonus {
     TYPE_VALUE_7 = 7;
     TYPE_VALUE_8 = 8;
     TYPE_VALUE_9 = 9;
-    TYPE_FEED_XP = 10;
+    TYPE_VALUE_10 = 10;
     TYPE_VALUE_11 = 11;
     TYPE_VALUE_12 = 12;
     TYPE_VALUE_13 = 13;
@@ -30,7 +30,7 @@ message Bonus {
     TYPE_VALUE_23 = 23;
     TYPE_VALUE_24 = 24;
     TYPE_VALUE_25 = 25;
-    TYPE_VALUE_26 = 26;
+    TYPE_FEED_XP = 26;
     TYPE_VALUE_27 = 27;
     TYPE_VALUE_28 = 28;
     TYPE_VALUE_29 = 29;

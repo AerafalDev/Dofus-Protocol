@@ -2,6 +2,20 @@
 
 Each entry names the build it adds or the builds it changes.
 
+## 2026-12-17
+
+All three builds. The numbers and types of the fields are unchanged; the names below change, so code generated from
+the older files must follow them.
+
+- Named 39 more fields the client reads, among them the prisms' `cristal_number_left`, the guild's weekly activity
+  points, the guild raids' rewards and ladders, the party's `dungeon_id`, the item price histories and the fight
+  triggers' thresholds. The field placeholders go from 643 to 604, and 98.7 % of the fields the client reads are
+  named.
+- Named two messages: `FightFighterShowEvent` (a fighter and its `static_pose`) and `ExchangeRestrictedEvent`.
+- The message that was called `FightFighterShowEvent` is `FightSynchronizeEvent`, its list now `fighters`, in the
+  type URLs too.
+- `Bonus.Type`: `TYPE_FEED_XP` moves from 10 to 26, the value the client reads; 10 is `TYPE_VALUE_10`.
+
 ## 2026-12-16
 
 All three builds. The numbers and types of the fields kept are unchanged; the names below change, so code generated

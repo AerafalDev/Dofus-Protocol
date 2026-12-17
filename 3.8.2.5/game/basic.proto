@@ -46,7 +46,7 @@ message WhoIsNumericEvent {
 
 message WhoIsNoMatchEvent {
   .com.ankama.dofus.server.game.protocol.common.PlayerSearch unknown1 = 1;
-  .com.ankama.dofus.server.game.protocol.common.PlayerSearch field_2 = 2;
+  .com.ankama.dofus.server.game.protocol.common.PlayerSearch player_search = 2;
 }
 
 message WhoIsRequest {

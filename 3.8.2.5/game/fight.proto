@@ -89,7 +89,7 @@ message FightBoostUpdateStateEvent {
 
 message FightBoostAddEvent {
   .com.ankama.dofus.server.game.protocol.common.FightRemovableEffectExtendedInformation unknown1 = 1;
-  .com.ankama.dofus.server.game.protocol.common.FightRemovableEffectExtendedInformation field_3 = 3;
+  .com.ankama.dofus.server.game.protocol.common.FightRemovableEffectExtendedInformation fight_removable_effect_extended_information = 3;
 }
 
 message FightResumeSlave {
@@ -119,9 +119,9 @@ message FightEntitySpellsAndShortcutsEvent {
   int64 entity_id = 3;
 }
 
-message Unnamed_jyx {
-  bool field_1 = 1;
-  .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation field_2 = 2;
+message FightFighterShowEvent {
+  bool static_pose = 1;
+  .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation information = 2;
 }
 
 message FightTurnEvent {
@@ -231,9 +231,9 @@ message FightIsTurnReadyEvent {
   int64 unknown2 = 2;
 }
 
-message FightFighterShowEvent {
+message FightSynchronizeEvent {
   int32 unknown1 = 1;
-  repeated .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation information = 2;
+  repeated .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation fighters = 2;
 }
 
 message FightFighterRefreshEvent {

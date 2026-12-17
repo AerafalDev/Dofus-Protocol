@@ -148,9 +148,9 @@ message ObjectAveragePricesHistoryEvent {
     int32 unknown3 = 3;
     string unknown4 = 4;
   }
-  repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesHistoryEvent.ObjectAveragePriceHistory field_1 = 1;
+  repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesHistoryEvent.ObjectAveragePriceHistory year_price_history = 1;
   repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesHistoryEvent.ObjectAveragePriceHistory month_price_history = 2;
-  repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesHistoryEvent.ObjectAveragePriceHistory field_3 = 3;
+  repeated .com.ankama.dofus.server.game.protocol.inventory.ObjectAveragePricesHistoryEvent.ObjectAveragePriceHistory day_price_history = 3;
 }
 
 message ShortcutBarAddRequest {
@@ -231,7 +231,7 @@ message ObjectsRecycleResponse {
   }
   oneof result {
     .com.ankama.dofus.server.game.protocol.inventory.ObjectsRecycleResponse.Success success = 1;
-    .com.ankama.dofus.server.game.protocol.inventory.ObjectsRecycleResponse.Unnamed_iwf unnamed_iwf = 2;
+    .com.ankama.dofus.server.game.protocol.inventory.ObjectsRecycleResponse.Unnamed_iwf error = 2;
   }
 }
 

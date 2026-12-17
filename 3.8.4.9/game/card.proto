@@ -143,8 +143,8 @@ message CardViewResponse {
       string name = 2;
     }
     message GuildInfo {
-      string field_2 = 2;
-      int32 field_3 = 3;
+      string guild_name = 2;
+      int32 guild_id = 3;
       .com.ankama.dofus.server.game.protocol.common.SocialEmblem social_emblem = 4;
     }
     message AllianceInfo {

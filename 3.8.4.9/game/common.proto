@@ -949,7 +949,7 @@ message FightResultListEntry {
     message Loot {
       int32 item_id = 1;
       int32 quantity = 3;
-      int32 field_4 = 4;
+      int32 priority_hint = 4;
     }
     message JobExperienceLoot {
       int64 unknown2 = 2;
@@ -1456,9 +1456,9 @@ message CharacterCharacteristicDetailed {
 
 message FightTrigger {
   message Threshold {
-    int32 field_1 = 1;
-    int32 field_2 = 2;
-    string field_3 = 3;
+    int32 parameter = 1;
+    int32 value = 2;
+    string operator = 3;
   }
   string trigger = 1;
   .com.ankama.dofus.server.game.protocol.common.FightTrigger.Threshold threshold = 3;
@@ -1607,7 +1607,7 @@ message PrismInformation {
     STATE_VULNERABLE = 2;
     STATE_PACIFIED = 3;
   }
-  int32 field_1 = 1;
+  int32 cristal_number_left = 1;
   int64 state_end_date = 2;
   .com.ankama.dofus.server.game.protocol.common.PrismInformation.State state = 3;
   .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 4;
