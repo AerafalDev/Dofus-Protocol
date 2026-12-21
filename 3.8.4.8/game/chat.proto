@@ -60,7 +60,7 @@ message ChatChannelMessageEvent {
   string content = 2;
   int64 sender_character_id = 3;
   string sender_character_name = 4;
-  int32 origin_server_id = 5;
+  optional int32 origin_server_id = 5;
   .com.ankama.dofus.server.game.protocol.chat.Metadata metadata = 6;
   string sender_prefix = 7;
   .com.ankama.dofus.server.game.protocol.chat.Channel channel = 8;

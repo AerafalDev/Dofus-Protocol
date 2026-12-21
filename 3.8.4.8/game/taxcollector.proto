@@ -104,7 +104,7 @@ message TaxCollectorMovementsOfflineEvent {
 
 message TaxCollectorPresetSpellUpdatedEvent {
   string preset_uid = 1;
-  int64 unknown2 = 2;
+  optional int64 unknown2 = 2;
   repeated .com.ankama.dofus.server.game.protocol.common.TaxCollectorOrderedSpell spells = 3;
 }
 

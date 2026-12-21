@@ -11,7 +11,7 @@ message CalendarWorldEvent {
   string unknown1 = 1;
   int32 unknown2 = 2;
   string unknown3 = 3;
-  string end_date = 4;
+  optional string end_date = 4;
 }
 
 message CalendarSummaryRequest {

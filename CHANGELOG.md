@@ -2,6 +2,19 @@
 
 Each entry names the build it adds or the builds it changes.
 
+## 2026-12-21
+
+All three builds. The numbers and types of the fields are unchanged and messages are read as before; code generated from
+the older files must follow the names below, and may now tell an absent optional field from one set to zero.
+
+- 155 fields are now marked `optional`, as the client declares them: the older files lost it.
+- `AllianceSummaryRequest`: `text_filer` is now `text_filter`.
+- `QuestObjective`: `objective_reached` is now `objective_pending`. The old name said the opposite: true means the
+  objective is still to do.
+- `KOTHUpdateEvent.KOTHAllianceInformation.KOTHScore`: `unknown2` is now `cumulated_scores`, the score shown on screen.
+- Added an enum of seven values that no field uses, still unnamed: `Unnamed_ctng` on 3.8.4.9, `Unnamed_lfa` on 3.8.4.8
+  and 3.8.2.5, with its type URL.
+
 ## 2026-12-17
 
 All three builds. The numbers and types of the fields are unchanged; the names below change, so code generated from

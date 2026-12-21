@@ -25,8 +25,8 @@ message ArenaStateResponse {
     message Configuration {
       int32 team_size = 1;
       bool is_default = 2;
-      string start_date = 3;
-      string end_date = 4;
+      optional string start_date = 3;
+      optional string end_date = 4;
     }
     .com.ankama.dofus.server.game.protocol.arena.ArenaType arena_type = 1;
     .com.ankama.dofus.server.game.protocol.arena.ArenaStateResponse.State.Configuration configuration = 2;
@@ -150,7 +150,7 @@ message ArenaFightAnswerRequest {
 
 message ArenaPlayerBehavioursEvent {
   repeated string prevent_reasons = 1;
-  int32 ban_duration = 2;
+  optional int32 ban_duration = 2;
   repeated string sanction_reasons = 3;
 }
 

@@ -174,7 +174,7 @@ message ObjectUseRequest {
 
 message ObjectsQuantityEvent {
   repeated .com.ankama.dofus.server.game.protocol.common.ObjectUidWithQuantity objects = 1;
-  int32 unknown2 = 2;
+  optional int32 unknown2 = 2;
 }
 
 message StorageInventoryContentEvent {
@@ -198,7 +198,7 @@ message ObjectUseMultipleRequest {
   .com.ankama.dofus.server.game.protocol.inventory.ObjectUseMultipleRequest.Unnamed_ivw unknown2 = 2;
   int32 quantity = 3;
   int32 uid = 4;
-  int64 unknown5 = 5;
+  optional int64 unknown5 = 5;
 }
 
 message ShortcutBarRefreshEvent {
@@ -267,7 +267,7 @@ message ShortcutSpellBarAddMissingRequest {
     UNNAMED_IWO_VALUE_3 = 3;
     UNNAMED_IWO_VALUE_4 = 4;
   }
-  bool unknown1 = 1;
+  optional bool unknown1 = 1;
   .com.ankama.dofus.server.game.protocol.inventory.ShortcutSpellBarAddMissingRequest.Unnamed_iwo unknown2 = 2;
 }
 

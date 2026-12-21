@@ -45,9 +45,9 @@ message CharacterCardInformation {
   int32 breed = 5;
   .com.ankama.dofus.server.game.protocol.common.CharacterStatus character_status = 6;
   bool is_online = 7;
-  int32 title_id = 8;
-  int32 aura_id = 9;
-  int32 ornament_id = 10;
+  optional int32 title_id = 8;
+  optional int32 aura_id = 9;
+  optional int32 ornament_id = 10;
   .com.ankama.dofus.server.game.protocol.common.Gender gender = 11;
   int32 background_id = 12;
   int64 unknown13 = 13;
@@ -155,7 +155,7 @@ message CardViewResponse {
     message HouseInfo {
       .com.ankama.dofus.server.game.protocol.common.MapExtendedCoordinates map_extended_coordinates = 1;
       int32 unknown2 = 2;
-      int32 unknown3 = 3;
+      optional int32 unknown3 = 3;
     }
     .com.ankama.dofus.server.game.protocol.card.CardViewResponse.SocialCard.GuildInfo guild_info = 1;
     .com.ankama.dofus.server.game.protocol.card.CardViewResponse.SocialCard.AllianceInfo alliance_info = 2;

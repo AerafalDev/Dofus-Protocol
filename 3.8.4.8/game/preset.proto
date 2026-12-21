@@ -218,7 +218,7 @@ message PresetSymbolUpdateResponse {
 }
 
 message PresetLineageUpdateRequest {
-  int32 lineage_id = 2;
+  optional int32 lineage_id = 2;
   string preset_uuid = 3;
 }
 
@@ -237,7 +237,7 @@ message ForgettableSpellPresetInfoResponse {
 }
 
 message CharacterPresetCurrentStateRequest {
-  bool unknown1 = 1;
+  optional bool unknown1 = 1;
 }
 
 message PresetOutfitUpdateResponse {
@@ -256,16 +256,16 @@ message CharacterPresetSetRequest {
 
 message PresetOutfitUpdateRequest {
   string preset_uuid = 1;
-  string outfit_uuid = 2;
+  optional string outfit_uuid = 2;
   map<int64, string> unknown3 = 3;
 }
 
 message CharacterPresetInfo {
-  int32 lineage_id = 1;
+  optional int32 lineage_id = 1;
   string name = 2;
   int32 icon_id = 3;
   string uuid = 4;
-  string outfit_uuid = 5;
+  optional string outfit_uuid = 5;
   .com.ankama.dofus.server.game.protocol.common.CharacteristicsInfo characteristics_info = 6;
   map<int32, .com.ankama.dofus.server.game.protocol.common.EquipmentItem> equipment_items = 7;
   .com.ankama.dofus.server.game.protocol.preset.SpellPreset spell_preset = 8;

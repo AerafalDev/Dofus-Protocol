@@ -31,7 +31,7 @@ message TeleportBuddiesRequestedEvent {
 
 message TeleportDestinationsEvent {
   .com.ankama.dofus.server.game.protocol.common.Teleporter type = 1;
-  int64 spawn_map_id = 2;
+  optional int64 spawn_map_id = 2;
   repeated .com.ankama.dofus.server.game.protocol.teleportation.TeleportDestination destinations = 3;
 }
 

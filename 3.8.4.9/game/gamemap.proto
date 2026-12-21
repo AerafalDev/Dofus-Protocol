@@ -81,7 +81,7 @@ message MapChangeOrientationEvent {
 }
 
 message MapMovementEvent {
-  int32 direction = 1;
+  optional int32 direction = 1;
   bool cautious = 2;
   int64 character_id = 3;
   repeated int32 cells = 6;

@@ -287,7 +287,7 @@ message LobbyEditionRequest {
 }
 
 message LobbyPlayerInformation {
-  string application_date_string = 1;
+  optional string application_date_string = 1;
   .com.ankama.dofus.server.game.protocol.common.Gender gender = 2;
   int32 breed = 3;
   string uid = 4;

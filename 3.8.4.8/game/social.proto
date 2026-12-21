@@ -59,7 +59,7 @@ message SpouseStatusEvent {
 
 message AlignmentRankUpdateEvent {
   bool unknown1 = 1;
-  bool unknown2 = 2;
+  optional bool unknown2 = 2;
   int32 alignment_rank = 3;
 }
 
@@ -107,14 +107,14 @@ message JoinFriendRequest {
 
 message SmileyEvent {
   int32 smiley_id = 1;
-  int64 account_id = 2;
-  int32 cell_id = 4;
+  optional int64 account_id = 2;
+  optional int32 cell_id = 4;
   int64 character_id = 5;
 }
 
 message PlayersMapAttackableStatusUpdateEvent {
   message AttackableStatus {
-    int32 picto_score = 1;
+    optional int32 picto_score = 1;
     .com.ankama.dofus.server.game.protocol.common.AttackableStatus status = 2;
     int32 unknown3 = 3;
     int64 character_id = 4;

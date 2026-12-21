@@ -97,7 +97,7 @@ message IdentificationResponse {
     .com.ankama.dofus.server.connection.protocol.ServerList server_list = 4;
     string subscription_end_date = 5;
     .com.ankama.dofus.server.connection.protocol.IdentificationResponse.Success.Rights rights_value = 6;
-    int32 fight_reconnection_server_id = 7;
+    optional int32 fight_reconnection_server_id = 7;
     .com.ankama.dofus.server.connection.protocol.ForceAccountStatus force_account_status = 8;
     .com.ankama.dofus.server.connection.protocol.AccountEntry inactive_characters = 9;
   }
@@ -120,8 +120,8 @@ message IdentificationResponse {
       REASON_HAAPI_BANNED = 14;
     }
     .com.ankama.dofus.server.connection.protocol.IdentificationResponse.Error.Reason reason_value = 1;
-    string ban_end_date = 2;
-    string required_version = 3;
+    optional string ban_end_date = 2;
+    optional string required_version = 3;
   }
   oneof result {
     .com.ankama.dofus.server.connection.protocol.IdentificationResponse.Success success = 1;

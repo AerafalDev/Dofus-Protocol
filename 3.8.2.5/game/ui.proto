@@ -17,7 +17,7 @@ message ClientUIOpenedEvent {
     UNNAMED_HHL_VALUE_2 = 2;
     UNNAMED_HHL_VALUE_3 = 3;
   }
-  int32 object_uid = 1;
+  optional int32 object_uid = 1;
   .com.ankama.dofus.server.game.protocol.ui.ClientUIOpenedEvent.Unnamed_hhl unknown2 = 2;
   .com.ankama.dofus.server.game.protocol.ui.ClientUIOpenedEvent.UIType ui_type = 3;
 }

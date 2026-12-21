@@ -9,7 +9,7 @@ enum FileCheckType {
 
 message FileCheckRequest {
   .com.ankama.dofus.server.game.protocol.security.FileCheckType check_type = 1;
-  bool unknown2 = 2;
+  optional bool unknown2 = 2;
   string value = 3;
 }
 

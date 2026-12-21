@@ -58,7 +58,7 @@ message AllianceSummaryRequest {
   .com.ankama.dofus.server.game.protocol.alliance.information.AllianceSummaryRequest.DirectoryTextFilter filter_type = 8;
   repeated int32 tag_ids = 9;
   int64 offset = 10;
-  string text_filer = 11;
+  string text_filter = 11;
   int32 max_desired_level = 12;
   int64 count = 13;
 }

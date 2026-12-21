@@ -66,7 +66,7 @@ message OutfitSaveRequest {
 }
 
 message OutfitEquipColorsResponse {
-  string unknown1 = 1;
+  optional string unknown1 = 1;
   bool success = 2;
 }
 
@@ -85,7 +85,7 @@ message OutfitEquipResponse {
   }
   .com.ankama.dofus.server.game.protocol.cosmetic.Outfit outfit = 1;
   bool success = 2;
-  .com.ankama.dofus.server.game.protocol.cosmetic.OutfitEquipResponse.Error error = 3;
+  optional .com.ankama.dofus.server.game.protocol.cosmetic.OutfitEquipResponse.Error error = 3;
 }
 
 message OutfitSaveResponse {
@@ -103,7 +103,7 @@ message CosmeticInventoryPopObjectsResponse {
 
 message OutfitEquipObjectBestSlotResponse {
   bool success = 1;
-  .com.ankama.dofus.server.game.protocol.cosmetic.ObjectSlot slot = 2;
+  optional .com.ankama.dofus.server.game.protocol.cosmetic.ObjectSlot slot = 2;
 }
 
 message OutfitEquipOrnamentResponse {
@@ -198,13 +198,13 @@ message OutfitEquipFaceResponse {
 
 message OutfitEquipObjectBestSlotRequest {
   int32 item_id = 1;
-  int32 skin_id = 2;
+  optional int32 skin_id = 2;
 }
 
 message OutfitEquipObjectRequest {
-  int32 skin_id = 1;
+  optional int32 skin_id = 1;
   .com.ankama.dofus.server.game.protocol.cosmetic.ObjectSlot slot = 3;
-  int32 item_id = 4;
+  optional int32 item_id = 4;
 }
 
 message OutfitEquipTitleResponse {
@@ -217,7 +217,7 @@ message OutfitUpdateResponse {
 }
 
 message OutfitEquipOrnamentRequest {
-  int32 ornament_id = 1;
+  optional int32 ornament_id = 1;
 }
 
 message OutfitEquipIdleRequest {
@@ -243,7 +243,7 @@ message CosmeticInventoriesLoadedEvent {
 message OutfitEquipIdleResponse {
   bool unknown1 = 1;
   bool success = 2;
-  int32 unknown3 = 3;
+  optional int32 unknown3 = 3;
 }
 
 message OutfitDuplicateRequest {
@@ -263,13 +263,13 @@ message OutfitCreateEmptyRequest {
 }
 
 message OutfitEquipAuraRequest {
-  int32 emote_id = 1;
+  optional int32 emote_id = 1;
 }
 
 message OutfitEquipTitleRequest {
-  int32 title_id = 1;
+  optional int32 title_id = 1;
   repeated int64 unknown2 = 2;
-  int32 unknown3 = 3;
+  optional int32 unknown3 = 3;
 }
 
 message CosmeticInventoryAddedEvent {
@@ -286,7 +286,7 @@ message OutfitCreationResponse {
 
 message Outfit {
   message SkinOutfit {
-    int32 skin_id = 1;
+    optional int32 skin_id = 1;
     int32 unknown2 = 2;
   }
   int32 body_id = 1;
@@ -294,8 +294,8 @@ message Outfit {
   string uuid = 3;
   .com.ankama.dofus.server.game.protocol.cosmetic.ColorPalette color_palette = 4;
   map<int32, .com.ankama.dofus.server.game.protocol.cosmetic.Outfit.SkinOutfit> objects = 5;
-  int32 title_id = 6;
-  int32 emote_id = 7;
+  optional int32 title_id = 6;
+  optional int32 emote_id = 7;
   int32 idle_id = 8;
   string name = 9;
   bool field_10 = 10;
@@ -304,7 +304,7 @@ message Outfit {
   int32 icon_id = 14;
   string last_modified = 15;
   repeated .com.ankama.dofus.server.game.protocol.cosmetic.ObjectSlot object_slots = 16;
-  int32 ornament_id = 17;
+  optional int32 ornament_id = 17;
 }
 
 message OutfitEquipAuraResponse {
@@ -316,5 +316,5 @@ message CosmeticInventoryAddObjectsResponse {
 }
 
 message OutfitAuraChangedEvent {
-  int32 emote_id = 1;
+  optional int32 emote_id = 1;
 }

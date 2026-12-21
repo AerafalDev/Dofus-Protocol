@@ -46,7 +46,7 @@ message LineageExperienceGainedEvent {
 }
 
 message UpdateLifePointsEvent {
-  int32 unknown1 = 1;
+  optional int32 unknown1 = 1;
   int32 unknown2 = 2;
   int32 unknown3 = 3;
   int32 unknown4 = 4;
@@ -59,7 +59,7 @@ message CharacterCharacteristicsEvent {
 message LineageInfoEvent {
   message LineageInfo {
     int64 experience = 1;
-    int32 xp_bonus = 2;
+    optional int32 xp_bonus = 2;
     int32 level = 3;
   }
   map<int32, .com.ankama.dofus.server.game.protocol.character.LineageInfoEvent.LineageInfo> lineage_infos = 1;

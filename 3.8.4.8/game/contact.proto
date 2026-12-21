@@ -204,7 +204,7 @@ message IgnoreEvent {
     .com.ankama.dofus.server.game.protocol.contact.ContactInformation unknown1 = 1;
     .com.ankama.dofus.server.game.protocol.contact.ContactInformation contact = 2;
   }
-  bool unknown1 = 1;
+  optional bool unknown1 = 1;
   oneof result {
     .com.ankama.dofus.server.game.protocol.contact.IgnoreEvent.Error error = 2;
     .com.ankama.dofus.server.game.protocol.contact.IgnoreEvent.Success success = 3;

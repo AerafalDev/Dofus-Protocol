@@ -325,6 +325,16 @@ enum RealEstateOrder {
   REAL_ESTATE_ORDER_PRICE_DSC = 1;
 }
 
+enum Unnamed_lfa {
+  UNNAMED_LFA_VALUE_0 = 0;
+  UNNAMED_LFA_VALUE_1 = 1;
+  UNNAMED_LFA_VALUE_2 = 2;
+  UNNAMED_LFA_VALUE_3 = 3;
+  UNNAMED_LFA_VALUE_4 = 4;
+  UNNAMED_LFA_VALUE_5 = 5;
+  UNNAMED_LFA_VALUE_6 = 6;
+}
+
 enum PartyWarning {
   PARTY_WARNING_VALUE_0 = 0;
   PARTY_WARNING_VALUE_1 = 1;
@@ -395,7 +405,7 @@ message CharacterStatus {
     STATUS_STATUS_UNKNOWN = 6;
   }
   .com.ankama.dofus.server.game.protocol.common.CharacterStatus.Status status_value = 1;
-  string message = 2;
+  optional string message = 2;
 }
 
 message PlayerSearch {
@@ -470,8 +480,8 @@ message FightTeamMemberTaxCollector {
 }
 
 message FightTeamMembersInformation {
-  .com.ankama.dofus.server.game.protocol.common.Unnamed_ldt unknown1 = 1;
-  .com.ankama.dofus.server.game.protocol.common.Unnamed_ldt unknown2 = 2;
+  optional .com.ankama.dofus.server.game.protocol.common.Unnamed_ldt unknown1 = 1;
+  optional .com.ankama.dofus.server.game.protocol.common.Unnamed_ldt unknown2 = 2;
   repeated .com.ankama.dofus.server.game.protocol.common.FightTeamMemberInformation team_members = 3;
 }
 
@@ -495,7 +505,7 @@ message AllianceInformation {
   string alliance_tag = 1;
   .com.ankama.dofus.server.game.protocol.common.AllianceInformation.AllianceCardInformation card_information = 2;
   .com.ankama.dofus.server.game.protocol.common.SocialEmblem emblem = 3;
-  string player_name = 4;
+  optional string player_name = 4;
   string alliance_id = 6;
 }
 
@@ -616,7 +626,7 @@ message GuildLogbookEntry {
     int64 player_id = 6;
   }
   message MissionNextWeeklyActivity {
-    int32 unknown1 = 1;
+    optional int32 unknown1 = 1;
     int32 activity_id = 2;
     string player_name = 3;
     int64 player_id = 4;
@@ -748,14 +758,14 @@ message ActorPositionInformation {
               int32 emote_id = 2;
             }
             message TitleOption {
-              int32 title_id = 1;
-              string title_parameter = 2;
+              optional int32 title_id = 1;
+              optional string title_parameter = 2;
             }
             message OrnamentOption {
-              int32 league_id = 1;
-              int32 ladder_position = 2;
+              optional int32 league_id = 1;
+              optional int32 ladder_position = 2;
               int32 unknown3 = 3;
-              int32 ornament_id = 4;
+              optional int32 ornament_id = 4;
               int32 level = 5;
             }
             message ObjectUseOption {
@@ -807,7 +817,7 @@ message ActorPositionInformation {
       message MonsterGroupActor {
         message WaveInformation {
           repeated .com.ankama.dofus.server.game.protocol.common.MonsterGroupStaticInformation alternatives = 1;
-          int32 wave_count = 2;
+          optional int32 wave_count = 2;
         }
         int32 loot_share = 1;
         .com.ankama.dofus.server.game.protocol.common.MonsterGroupStaticInformation identification = 2;
@@ -820,7 +830,7 @@ message ActorPositionInformation {
           repeated int32 quests_to_start_ids = 2;
         }
         repeated int32 action_ids = 1;
-        string name = 2;
+        optional string name = 2;
         int32 special_artwork_id = 3;
         .com.ankama.dofus.server.game.protocol.common.ActorPositionInformation.ActorInformation.RolePlayActor.NpcStaticInformation.Quests quests_value = 4;
         int32 npc_id = 5;
@@ -882,7 +892,7 @@ message ActorPositionInformation {
       }
       .com.ankama.dofus.server.game.protocol.common.FightCharacteristics stats = 1;
       .com.ankama.dofus.server.game.protocol.common.SpawnInformation spawn_information = 5;
-      int64 field_6 = 6;
+      optional int64 field_6 = 6;
       repeated int32 previous_positions = 7;
       int32 wave = 8;
       map<int32, int32> field_10 = 10;
@@ -931,7 +941,7 @@ message CharacterRemodelingInformation {
     int32 mandatory_change_mask = 3;
   }
   .com.ankama.dofus.server.game.protocol.common.CharacterRemodelingInformation.CharacterToRemodelInformation character_to_remodel_information_value = 1;
-  int32 lineage_id = 2;
+  optional int32 lineage_id = 2;
   string name = 4;
   int32 head_id = 5;
   repeated int32 colors = 7;
@@ -1083,7 +1093,7 @@ message FightMark {
   int32 cast_cell_id = 1;
   int32 mark_id = 2;
   bool active = 3;
-  int32 effect_id = 4;
+  optional int32 effect_id = 4;
   .com.ankama.dofus.server.game.protocol.common.FightMark.MarkType mark_type_value = 5;
   repeated .com.ankama.dofus.server.game.protocol.common.FightMark.MarkedCell cells = 6;
   int32 main_cell_id = 7;
@@ -1139,7 +1149,7 @@ message Character {
       .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation.SocialMember.GuildMember guild_member_value = 6;
       int64 enrolment_date = 7;
       int32 breed = 8;
-      int32 unknown9 = 9;
+      optional int32 unknown9 = 9;
       int64 account_id = 10;
       .com.ankama.dofus.server.game.protocol.common.Gender gender = 11;
     }
@@ -1157,7 +1167,7 @@ message Character {
         }
         message PartyMemberInformation {
           .com.ankama.dofus.server.game.protocol.common.PartyUpdateCommonsInformation commons_information = 1;
-          int32 rank = 2;
+          optional int32 rank = 2;
           .com.ankama.dofus.server.game.protocol.common.MapExtendedCoordinates coordinates = 3;
           int32 initiative = 4;
           repeated .com.ankama.dofus.server.game.protocol.common.PartyEntity entities = 5;
@@ -1185,7 +1195,7 @@ message Character {
         .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 8;
       }
     }
-    int32 level = 1;
+    optional int32 level = 1;
     string name = 2;
     oneof complement {
       .com.ankama.dofus.server.game.protocol.common.Character.CharacterBasicInformation.SocialMember social_member = 3;
@@ -1214,7 +1224,7 @@ message FightTeamInformation {
 
 message ShortcutCosmeticObject {
   bool enable = 1;
-  int32 unknown2 = 2;
+  optional int32 unknown2 = 2;
   int32 item_gid = 3;
 }
 
@@ -1228,7 +1238,7 @@ message CharacteristicsInfo {
     int32 unknown1 = 1;
     int32 unknown2 = 2;
     int32 unknown3 = 3;
-    int32 limit = 4;
+    optional int32 limit = 4;
     int32 unknown5 = 5;
     int32 unknown6 = 6;
   }
@@ -1248,7 +1258,7 @@ message RankInformation {
     int32 gfx = 2;
   }
   message PrivateInformation {
-    int32 unknown1 = 1;
+    optional int32 unknown1 = 1;
     bool modifiable = 2;
     repeated int32 rights = 3;
   }
@@ -1309,7 +1319,7 @@ message HouseInstance {
   bool is_locked = 7;
   int32 instance_id = 8;
   .com.ankama.dofus.server.game.protocol.common.AccountTag account_tag = 9;
-  int64 price = 10;
+  optional int64 price = 10;
   bool has_owner = 11;
   bool second_hand = 12;
   .com.ankama.dofus.server.game.protocol.common.GuildInformation guild_information = 14;
@@ -1526,7 +1536,7 @@ message GuildInformation {
   message GuildSocialInformation {
     message GuildDetailedInformation {
       .com.ankama.dofus.server.game.protocol.common.GuildRecruitmentInformation recruitment = 1;
-      string leader_name = 2;
+      optional string leader_name = 2;
       int32 nb_pending_applications = 3;
       int64 leader_id = 4;
       int32 nb_members = 5;
@@ -1567,10 +1577,10 @@ message TaxCollectorWaitingForHelpInformation {
 }
 
 message EntityDisposition {
-  int64 carrying_character_id = 1;
+  optional int64 carrying_character_id = 1;
   .com.ankama.dofus.server.game.protocol.common.Direction direction = 2;
-  int64 entity_id = 3;
-  int32 cell_id = 4;
+  optional int64 entity_id = 3;
+  optional int32 cell_id = 4;
 }
 
 message FightCommonInformation {
@@ -1607,7 +1617,7 @@ message PrismInformation {
     STATE_VULNERABLE = 2;
     STATE_PACIFIED = 3;
   }
-  int32 cristal_number_left = 1;
+  optional int32 cristal_number_left = 1;
   int64 state_end_date = 2;
   .com.ankama.dofus.server.game.protocol.common.PrismInformation.State state = 3;
   .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 4;
@@ -1623,11 +1633,11 @@ message SubEntityInformation {
 
 message InteractiveElement {
   message InteractiveElementSkill {
-    int32 skill_name_id = 2;
+    optional int32 skill_name_id = 2;
     int32 skill_id = 3;
     int32 skill_instance_uid = 4;
   }
-  int32 age_bonus = 1;
+  optional int32 age_bonus = 1;
   repeated .com.ankama.dofus.server.game.protocol.common.InteractiveElement.InteractiveElementSkill enabled_skills = 2;
   repeated .com.ankama.dofus.server.game.protocol.common.InteractiveElement.InteractiveElementSkill disabled_skills = 3;
   bool on_current_map = 4;
@@ -1636,7 +1646,7 @@ message InteractiveElement {
 }
 
 message EquipmentItem {
-  int32 object_uid = 1;
+  optional int32 object_uid = 1;
   int32 object_gid = 2;
   repeated .com.ankama.dofus.server.game.protocol.common.ObjectEffect object_effects = 3;
 }

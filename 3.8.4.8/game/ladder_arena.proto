@@ -7,20 +7,20 @@ import "game/ladder.proto";
 
 message LadderArenaSearchRequest {
   .com.ankama.dofus.server.game.protocol.arena.ArenaType arena_type = 1;
-  int32 breed_id = 2;
-  int32 min_level = 3;
+  optional int32 breed_id = 2;
+  optional int32 min_level = 3;
   string search_name = 4;
 }
 
 message LadderArenaCurrentRequest {
-  int32 min_level = 1;
+  optional int32 min_level = 1;
   .com.ankama.dofus.server.game.protocol.arena.ArenaType arena_type = 2;
-  int32 breed_id = 3;
+  optional int32 breed_id = 3;
 }
 
 message LadderArenaTopRequest {
-  int32 breed_id = 1;
-  int32 min_level = 2;
+  optional int32 breed_id = 1;
+  optional int32 min_level = 2;
   .com.ankama.dofus.server.game.protocol.arena.ArenaType arena_type = 3;
 }
 

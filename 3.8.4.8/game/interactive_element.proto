@@ -43,5 +43,5 @@ message InteractiveUseErrorEvent {
 message InteractiveUseRequest {
   int32 element_id = 1;
   int32 skill_instance_uid = 3;
-  int32 additional_param = 4;
+  optional int32 additional_param = 4;
 }

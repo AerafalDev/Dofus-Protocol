@@ -45,7 +45,7 @@ message HavenBagDailyLotteryEvent {
     DAILY_LOTTERY_RESULT_HAVEN_BAG_DAILY_LOTTERY_ALREADY_USED = 1;
     DAILY_LOTTERY_RESULT_HAVEN_BAG_DAILY_LOTTERY_ERROR = 2;
   }
-  int64 game_action_id = 1;
+  optional int64 game_action_id = 1;
   .com.ankama.dofus.server.game.protocol.haven.bag.HavenBagDailyLotteryEvent.DailyLotteryResult result = 4;
 }
 
@@ -63,7 +63,7 @@ message HavenBagEditCancelRequest {
     UNNAMED_JBV_VALUE_2 = 2;
     UNNAMED_JBV_VALUE_3 = 3;
   }
-  int64 unknown1 = 1;
+  optional int64 unknown1 = 1;
   .com.ankama.dofus.server.game.protocol.haven.bag.HavenBagEditCancelRequest.Unnamed_jbv unknown2 = 2;
 }
 
@@ -81,7 +81,7 @@ message HavenBagPermissionsUpdateRequest {
 }
 
 message HavenBagEditRequest {
-  int64 unknown1 = 1;
+  optional int64 unknown1 = 1;
 }
 
 message HavenBagFurnitureCloseRequest {

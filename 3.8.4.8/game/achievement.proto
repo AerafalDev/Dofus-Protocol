@@ -53,7 +53,7 @@ message AchievementsAlmostFinishedDetailedRequest {
 
 message Achievement {
   message AchievementObjective {
-    int64 progress = 1;
+    optional int64 progress = 1;
     int64 max_value = 2;
     int32 objective_id = 3;
   }
@@ -65,7 +65,7 @@ message AchievedAchievement {
   int32 pioneer_rank = 1;
   int64 achieved_by = 2;
   int32 achievement_id = 3;
-  int32 finished_level = 4;
+  optional int32 finished_level = 4;
 }
 
 message AchievementsDetailedRequest {

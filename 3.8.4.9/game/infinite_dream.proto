@@ -49,7 +49,7 @@ message InfiniteDreamEndEvent {
   int32 scaled_level = 12;
   int32 money = 15;
   .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamPlayer owner = 16;
-  int32 unknown17 = 17;
+  optional int32 unknown17 = 17;
   oneof content {
     .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEndEvent.Win win = 13;
     .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamEndEvent.Lose lose = 14;
@@ -74,13 +74,13 @@ message Bundle {
     RARITY_EPIC = 2;
     RARITY_LEGENDARY = 3;
   }
-  int32 life = 1;
+  optional int32 life = 1;
   int32 icon_id = 2;
-  bool is_not_available = 4;
-  int32 level_bonus = 5;
-  int32 roll = 6;
-  int32 price = 7;
-  int32 money = 8;
+  optional bool is_not_available = 4;
+  optional int32 level_bonus = 5;
+  optional int32 roll = 6;
+  optional int32 price = 7;
+  optional int32 money = 8;
   repeated .com.ankama.dofus.server.game.protocol.infinite.dream.Effect effects = 9;
   int32 id = 10;
   .com.ankama.dofus.server.game.protocol.infinite.dream.Bundle.Rarity rarity = 11;
@@ -154,7 +154,7 @@ message InfiniteDreamVisibleMap {
   }
   message Room {
     .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamVisibleMap.InfiniteDreamRoomType unknown1 = 1;
-    .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamVisibleMap.InfiniteDreamRoomDifficulty difficulty = 2;
+    optional .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamVisibleMap.InfiniteDreamRoomDifficulty difficulty = 2;
     int32 unknown3 = 3;
     .com.ankama.dofus.server.game.protocol.infinite.dream.Bundle bundle = 4;
     int32 unknown5 = 5;
@@ -189,10 +189,10 @@ message InfiniteDreamEnterResponse {
 
 message InfiniteDreamOpenHUBEvent {
   message Preview {
-    string seed = 1;
+    optional string seed = 1;
     .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamStage unknown2 = 2;
     string owner_name = 3;
-    int32 unknown4 = 4;
+    optional int32 unknown4 = 4;
     int32 money = 5;
     int32 level_bonus = 6;
     int32 life = 7;
@@ -248,14 +248,14 @@ message InfiniteDreamInformationEvent {
   int32 map_reward = 4;
   bool field_5 = 5;
   bool training = 6;
-  int32 achievement_id = 7;
+  optional int32 achievement_id = 7;
   repeated .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamInformationEvent.Monster monsters = 8;
   repeated .com.ankama.dofus.server.game.protocol.infinite.dream.Bundle bundles = 9;
   int32 roll = 10;
   .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamStage stage = 11;
   repeated .com.ankama.dofus.server.game.protocol.infinite.dream.InfiniteDreamVisibleMap map_data_list = 12;
   int32 xp_reward = 13;
-  string seed = 14;
+  optional string seed = 14;
   bool players_have_initiative = 15;
   repeated .com.ankama.dofus.server.game.protocol.infinite.dream.Effect effects = 16;
   int32 life = 17;
@@ -275,7 +275,7 @@ message InfiniteDreamEnterRequest {
     int32 field_1 = 1;
   }
   message New {
-    string seed = 1;
+    optional string seed = 1;
     int32 field_2 = 2;
     bool is_training = 3;
     int32 intensity = 4;

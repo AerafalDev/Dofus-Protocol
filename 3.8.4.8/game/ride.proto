@@ -195,7 +195,7 @@ message Ride {
   repeated .com.ankama.dofus.server.game.protocol.ride.RideAbility abilities = 3;
   int32 serenity = 4;
   int32 experience = 5;
-  string name = 6;
+  optional string name = 6;
   bool is_male = 7;
   repeated .com.ankama.dofus.server.game.protocol.ride.Ride.GaugeValue gauge_values = 8;
   bool is_senile = 9;
@@ -419,7 +419,7 @@ message MoveRidesResponse {
 message BreedRideSimulationRequest {
   string first_ride_id = 1;
   string second_ride_id = 2;
-  int32 potion_object_uid = 4;
+  optional int32 potion_object_uid = 4;
 }
 
 message ActivatePaddockGaugeRequest {
@@ -479,8 +479,8 @@ message GetRideGeneralInfoRequest {
 }
 
 message BreedRideRequest {
-  bool gender_choice = 1;
+  optional bool gender_choice = 1;
   string second_ride_id = 2;
-  int32 potion_uid = 3;
+  optional int32 potion_uid = 3;
   string first_ride_id = 4;
 }

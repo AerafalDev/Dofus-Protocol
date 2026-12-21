@@ -53,8 +53,8 @@ message GuildWeeklyRewardsAvailableEvent {
 message GuildWeekly {
   int32 guild_mission_activity_id = 1;
   int32 weekly_activity_points = 2;
-  int32 unknown3 = 3;
-  int32 next_guild_mission_activity_id = 4;
+  optional int32 unknown3 = 3;
+  optional int32 next_guild_mission_activity_id = 4;
   int32 guild_activity_points = 5;
   int32 max_weekly_activity_points = 6;
 }

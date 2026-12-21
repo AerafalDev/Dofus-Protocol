@@ -14,7 +14,7 @@ enum MimicryResult {
 message MimicryResponse {
   .com.ankama.dofus.server.game.protocol.symbiont.MimicryResult result = 1;
   .com.ankama.dofus.server.game.protocol.symbiont.MimicryResult unknown2 = 2;
-  int32 unknown3 = 3;
+  optional int32 unknown3 = 3;
 }
 
 message MimicryFreeRequest {

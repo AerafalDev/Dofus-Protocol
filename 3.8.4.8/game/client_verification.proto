@@ -6,7 +6,7 @@ message ServerVerificationEvent {
 }
 
 message ServerChallengeEvent {
-  string value = 2;
+  optional string value = 2;
 }
 
 message ServerSessionReadyEvent {

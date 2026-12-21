@@ -14,7 +14,7 @@ message GuildGeneralInformationEvent {
   int32 level = 4;
   int64 experience = 5;
   int64 experience_level_floor = 6;
-  int32 guild_hall_id = 7;
+  optional int32 guild_hall_id = 7;
   int64 kamas = 8;
   int32 nb_members = 9;
   int64 experience_next_level_floor = 10;

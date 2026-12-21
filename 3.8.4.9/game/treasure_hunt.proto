@@ -31,7 +31,7 @@ message TreasureHuntDigAnswerEvent {
     TREASURE_HUNT_DIG_RESULT_WRONG_AND_YOU_KNOW_IT = 6;
   }
   .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntDigAnswerEvent.TreasureHuntDigResult result = 1;
-  int32 wrong_flag_count = 2;
+  optional int32 wrong_flag_count = 2;
   .com.ankama.dofus.server.game.protocol.treasure.hunt.TreasureHuntType quest_type = 3;
 }
 

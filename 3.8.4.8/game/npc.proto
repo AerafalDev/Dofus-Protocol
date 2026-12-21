@@ -6,7 +6,7 @@ import "game/common.proto";
 
 message TaxCollectorDialogQuestionEvent {
   .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance_information = 2;
-  int32 minutes_before_attack = 3;
+  optional int32 minutes_before_attack = 3;
   int32 tax_collectors_count = 4;
   int32 unknown5 = 5;
   int64 looted_items_value = 6;
@@ -31,7 +31,7 @@ message NpcDialogCreationEvent {
     PORTAL_TYPE_XELORIUM = 3;
     PORTAL_TYPE_ECAFLIPUS = 4;
   }
-  .com.ankama.dofus.server.game.protocol.npc.NpcDialogCreationEvent.PortalType portal_type_value = 1;
+  optional .com.ankama.dofus.server.game.protocol.npc.NpcDialogCreationEvent.PortalType portal_type_value = 1;
   int64 map_id = 2;
   int32 npc_id = 3;
 }

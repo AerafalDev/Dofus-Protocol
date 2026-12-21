@@ -26,7 +26,7 @@ message CharacterUpdateBreedRequest {
   int32 head_id = 1;
   .com.ankama.dofus.server.game.protocol.common.Gender gender = 2;
   int32 body_id = 4;
-  int32 lineage_id = 5;
+  optional int32 lineage_id = 5;
   string name = 6;
   repeated int32 colors = 7;
   int32 breed = 8;

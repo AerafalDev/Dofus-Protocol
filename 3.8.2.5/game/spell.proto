@@ -82,6 +82,6 @@ message SpellItem {
   }
   .com.ankama.dofus.server.game.protocol.spell.SpellItem.Type spell_type = 2;
   int32 spell_id = 3;
-  bool available = 4;
+  optional bool available = 4;
   int32 grade = 5;
 }

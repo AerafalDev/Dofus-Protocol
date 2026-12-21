@@ -12,7 +12,7 @@ enum RunningRaidParticipantState {
 }
 
 message RaidLadderStopListeningResponse {
-  int64 unknown1 = 1;
+  optional int64 unknown1 = 1;
 }
 
 message RunningRaidUpdatedEvent {
@@ -41,7 +41,7 @@ message RunningRaidState {
     }
   }
   map<int32, .com.ankama.dofus.server.game.protocol.raid.RunningRaidState.GoalState> goal_states = 1;
-  int32 lives = 2;
+  optional int32 lives = 2;
   map<int32, int32> variables = 3;
   int32 score = 4;
 }
@@ -154,8 +154,8 @@ message RaidGuild {
 }
 
 message RaidJoinRequest {
-  int32 group_id = 1;
-  int32 unknown2 = 2;
+  optional int32 group_id = 1;
+  optional int32 unknown2 = 2;
   string raid_id = 3;
 }
 
@@ -212,13 +212,13 @@ message RaidLadderUpdatedEvent {
 message RunningRaid {
   message Participant {
     .com.ankama.dofus.server.game.protocol.raid.PlayerInformation player_information = 1;
-    int32 health = 2;
-    int32 group_id = 3;
+    optional int32 health = 2;
+    optional int32 group_id = 3;
     .com.ankama.dofus.server.game.protocol.raid.RunningRaidParticipantState state = 4;
   }
   string end_date = 1;
   .com.ankama.dofus.server.game.protocol.raid.RunningRaidState state = 2;
-  string captain_id = 3;
+  optional string captain_id = 3;
   int32 guild_raid_id = 4;
   map<string, .com.ankama.dofus.server.game.protocol.raid.RunningRaid.Participant> participants = 5;
 }
@@ -264,7 +264,7 @@ message RunningRaidLeaveRequest {
 }
 
 message RaidStartedEvent {
-  .com.ankama.dofus.server.game.protocol.common.PartyWarning party_warning = 1;
+  optional .com.ankama.dofus.server.game.protocol.common.PartyWarning party_warning = 1;
   int32 raid_id = 2;
   string answer_deadline = 3;
 }
@@ -616,7 +616,7 @@ message RunningRaidFinishRequest {
 }
 
 message RaidPurchaseRequest {
-  int32 group_id = 1;
+  optional int32 group_id = 1;
   int32 raid_id = 2;
 }
 

@@ -17,7 +17,7 @@ message KOTHUpdateEvent {
         KOTH_SCORE_TYPE_PRISM = 2;
       }
       .com.ankama.dofus.server.game.protocol.alliance.conquest.KOTHUpdateEvent.KOTHAllianceInformation.KOTHScore.KothScoreType score_type = 1;
-      int32 unknown2 = 2;
+      int32 cumulated_scores = 2;
       int32 unknown3 = 3;
     }
     .com.ankama.dofus.server.game.protocol.common.AllianceInformation alliance = 1;

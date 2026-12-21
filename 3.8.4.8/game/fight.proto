@@ -15,11 +15,11 @@ message FightScoreUpdateEvent {
 }
 
 message FightEndEvent {
-  int32 budget = 1;
+  optional int32 budget = 1;
   int32 loot_share_limit_malus = 2;
   repeated .com.ankama.dofus.server.game.protocol.common.NamedPartyTeamWithOutcome named_party_teams_outcomes = 3;
   repeated .com.ankama.dofus.server.game.protocol.common.FightResultListEntry results = 4;
-  int32 score = 5;
+  optional int32 score = 5;
   int64 duration = 6;
   int32 bonus_percent = 7;
 }
@@ -126,10 +126,10 @@ message FightFighterShowEvent {
 
 message FightTurnEvent {
   int32 order = 1;
-  int32 remaining_time = 2;
+  optional int32 remaining_time = 2;
   int32 base_time = 3;
   int32 extra_time = 4;
-  string additional_id = 5;
+  optional string additional_id = 5;
   int32 unknown6 = 6;
   int64 character_id = 7;
 }
@@ -165,7 +165,7 @@ message FightSlaveControlEvent {
   repeated .com.ankama.dofus.server.game.protocol.spell.SpellItem spell_items = 1;
   repeated .com.ankama.dofus.server.game.protocol.common.Shortcut shortcuts = 2;
   repeated .com.ankama.dofus.server.game.protocol.common.GlobalSpellModifier global_spell_modifiers = 3;
-  int64 controller_id = 4;
+  optional int64 controller_id = 4;
   repeated .com.ankama.dofus.server.game.protocol.common.SpellModifier spell_modifiers = 5;
   int64 slave_id = 6;
 }
@@ -287,7 +287,7 @@ message FighterIdentity {
 
 message FightFighterStaticPoseEvent {
   int32 unknown1 = 1;
-  int32 static_pose_id = 2;
+  optional int32 static_pose_id = 2;
   bool field_3 = 3;
   int64 entity_id = 4;
 }
@@ -411,7 +411,7 @@ message FightDisplayEvent {
 }
 
 message FightExternalInformation {
-  .com.ankama.dofus.server.game.protocol.arena.ArenaType arena_type = 1;
+  optional .com.ankama.dofus.server.game.protocol.arena.ArenaType arena_type = 1;
   .com.ankama.dofus.server.game.protocol.fight.FightMapContext fight_map_context = 3;
 }
 
